@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>يومياتي التربوية | نظام المتابعة والتوثيق</title>
+    
+    <!-- إعدادات التثبيت كتطبيق هاتف (PWA / Web App) -->
+    <meta name="theme-color" content="#0d9488">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="يومياتي التربوية">
+    
+    <!-- أيقونة التطبيق المدمجة (كتاب مفتوح SVG Data URI) لشاشة الهاتف -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23g)'/%3E%3Cg transform='translate(96, 96) scale(13.33)' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23g)'/%3E%3Cg transform='translate(96, 96) scale(13.33)' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/g%3E%3C/svg%3E">
+
+    <!-- تحميل خط IBM Plex Sans Arabic من Google Fonts لقراءة فائقة الوضوح -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['IBM Plex Sans Arabic', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        },
+                        cream: '#FAF8F5',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            font-size: 16.5px; /* تكبير حجم الخط الأساسي لراحة العين */
+        }
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #FAF8F5; /* خلفية كريمية دافئة ومريحة جداً للعين */
+            color: #1e293b;
+            line-height: 1.75;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* تخصيص شريط التمرير بألوان ناعمة */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row pb-20 md:pb-0">
+
+    <!-- القائمة الجانبية لسطح المكتب بألوان فاتحة ومشرقة -->
+    <aside class="hidden md:flex md:w-72 md:flex-col md:fixed md:inset-y-0 bg-gradient-to-b from-teal-50/90 via-white to-sky-50/70 border-l border-teal-100/80 shadow-sm z-20">
+        <div class="flex items-center gap-3.5 px-6 py-7 border-b border-teal-100/60">
+            <div class="bg-gradient-to-tr from-teal-500 to-cyan-400 p-3 rounded-2xl text-white shadow-md shadow-teal-200">
+                <i data-lucide="book-open-check" class="w-7 h-7"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-xl tracking-wide text-slate-800">يومياتي التربوية</h1>
+                <p class="text-sm text-teal-700 font-medium">مساحة التوثيق والمتابعة</p>
+            </div>
+        </div>
+
+        <nav class="flex-1 px-4 py-6 space-y-2.5 overflow-y-auto">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-base font-semibold transition-all bg-gradient-to-l from-teal-500 to-cyan-500 text-white shadow-md shadow-teal-200/60">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                <span>لوحة التحكم</span>
+            </button>
+            <button onclick="switchTab('tasks')" id="nav-tasks" class="nav-btn w-full flex items-center justify-between px-4 py-3.5 rounded-2xl text-base font-medium text-slate-700 hover:bg-teal-50/80 hover:text-teal-800 transition-all">
+                <div class="flex items-center gap-3.5">
+                    <i data-lucide="check-square" class="w-5 h-5 text-sky-500"></i>
+                    <span>المهام والمتابعة</span>
+                </div>
+                <span id="badge-tasks" class="bg-amber-100 text-amber-800 border border-amber-200 text-xs py-0.5 px-2.5 rounded-full font-bold">0</span>
+            </button>
+            <button onclick="switchTab('sessions')" id="nav-sessions" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-base font-medium text-slate-700 hover:bg-teal-50/80 hover:text-teal-800 transition-all">
+                <i data-lucide="users" class="w-5 h-5 text-violet-500"></i>
+                <span>توثيق الجلسات</span>
+            </button>
+            <button onclick="switchTab('events')" id="nav-events" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-base font-medium text-slate-700 hover:bg-teal-50/80 hover:text-teal-800 transition-all">
+                <i data-lucide="sparkles" class="w-5 h-5 text-amber-500"></i>
+                <span>الأحداث الخاصة</span>
+            </button>
+            <button onclick="switchTab('attendance')" id="nav-attendance" class="nav-btn w-full flex items-center justify-between px-4 py-3.5 rounded-2xl text-base font-medium text-slate-700 hover:bg-teal-50/80 hover:text-teal-800 transition-all">
+                <div class="flex items-center gap-3.5">
+                    <i data-lucide="user-check" class="w-5 h-5 text-indigo-500"></i>
+                    <span>الحضور والانصراف</span>
+                </div>
+                <span id="badge-attendance" class="bg-rose-100 text-rose-800 border border-rose-200 text-xs py-0.5 px-2.5 rounded-full font-bold">0</span>
+            </button>
+            <button onclick="switchTab('directory')" id="nav-directory" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-base font-medium text-slate-700 hover:bg-teal-50/80 hover:text-teal-800 transition-all">
+                <i data-lucide="contact" class="w-5 h-5 text-rose-500"></i>
+                <span>دليل الطلاب والمعلمين</span>
+            </button>
+        </nav>
+
+        <!-- أدوات البيانات في أسفل القائمة -->
+        <div class="p-4 border-t border-teal-100/80 space-y-2.5 bg-white/60">
+            <button onclick="exportDataCSV()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/70 transition-colors">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>تصدير التقرير (Excel / CSV)</span>
+            </button>
+            <button onclick="openModal('settingsModal')" class="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-100/80 transition-colors">
+                <i data-lucide="settings" class="w-4 h-4"></i>
+                <span>إدارة البيانات والتثبيت</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- الشريط العلوي للهواتف بألوان مشرقة -->
+    <header class="md:hidden bg-gradient-to-l from-teal-600 to-cyan-600 text-white px-4 py-4 flex items-center justify-between sticky top-0 z-20 shadow-md">
+        <div class="flex items-center gap-3">
+            <div class="bg-white/20 p-2 rounded-xl backdrop-blur-sm">
+                <i data-lucide="book-open-check" class="w-6 h-6 text-white"></i>
+            </div>
+            <h1 class="font-bold text-lg">يومياتي التربوية</h1>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="openModal('installHelpModal')" class="p-2.5 bg-white/20 hover:bg-white/30 rounded-xl text-white flex items-center gap-1 text-xs font-bold" title="تثبيت على الهاتف">
+                <i data-lucide="smartphone" class="w-4 h-4"></i>
+                <span>تثبيت</span>
+            </button>
+            <button onclick="exportDataCSV()" class="p-2.5 bg-white/15 hover:bg-white/25 rounded-xl text-white" title="تصدير البيانات">
+                <i data-lucide="download" class="w-5 h-5"></i>
+            </button>
+            <button onclick="openModal('settingsModal')" class="p-2.5 bg-white/15 hover:bg-white/25 rounded-xl text-white" title="الإعدادات">
+                <i data-lucide="settings" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 md:mr-72 p-4 sm:p-7 lg:p-9 max-w-7xl mx-auto w-full">
+        
+        <!-- شريط الترحيب والتاريخ المبهج -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-7 bg-gradient-to-l from-white via-teal-50/40 to-sky-50/50 p-6 rounded-3xl shadow-sm border border-teal-100/80">
+            <div>
+                <h2 id="page-title" class="text-2xl sm:text-3xl font-bold text-slate-800">لوحة التحكم والملخص اليومي</h2>
+                <p id="current-date" class="text-base text-slate-600 mt-1.5 flex items-center gap-2 font-medium">
+                    <i data-lucide="calendar" class="w-5 h-5 text-teal-600"></i>
+                    <span>جاري تحميل التاريخ...</span>
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+                <button onclick="openModal('taskModal')" class="flex items-center gap-2 bg-sky-500 hover:bg-sky-600 text-white px-4 py-2.5 rounded-2xl text-base font-semibold shadow-sm shadow-sky-200 transition-all">
+                    <i data-lucide="plus" class="w-5 h-5"></i>
+                    <span>مهمة جديدة</span>
+                </button>
+                <button onclick="openModal('sessionModal')" class="flex items-center gap-2 bg-violet-500 hover:bg-violet-600 text-white px-4 py-2.5 rounded-2xl text-base font-semibold shadow-sm shadow-violet-200 transition-all">
+                    <i data-lucide="plus" class="w-5 h-5"></i>
+                    <span>توثيق جلسة</span>
+                </button>
+                <button onclick="openModal('eventModal')" class="flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-white px-4 py-2.5 rounded-2xl text-base font-semibold shadow-sm shadow-amber-200 transition-all">
+                    <i data-lucide="plus" class="w-5 h-5"></i>
+                    <span>حدث خاص</span>
+                </button>
+                <button onclick="openModal('attendanceModal')" class="flex items-center gap-2 bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2.5 rounded-2xl text-base font-semibold shadow-sm shadow-indigo-200 transition-all">
+                    <i data-lucide="user-minus" class="w-5 h-5"></i>
+                    <span>غياب / تحرير</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 1. قسم لوحة التحكم (Dashboard) -->
+        <!-- ========================================== -->
+        <section id="tab-dashboard" class="tab-content fade-in space-y-7">
+            <!-- بطاقات الإحصائيات المبهجة -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div onclick="switchTab('tasks', 'قيد التنفيذ')" class="cursor-pointer bg-gradient-to-br from-sky-50 to-blue-100/70 p-5 rounded-3xl shadow-sm border border-sky-200/80 hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-base font-bold text-sky-900">قيد التنفيذ</span>
+                        <div class="p-2 bg-sky-500 text-white rounded-2xl shadow-sm">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-extrabold text-sky-950" id="stat-pending-tasks">0</div>
+                    <p class="text-xs text-sky-700 mt-1.5 font-medium">مهام حالية</p>
+                </div>
+
+                <div onclick="switchTab('tasks', 'يحتاج متابعة')" class="cursor-pointer bg-gradient-to-br from-amber-50 to-orange-100/70 p-5 rounded-3xl shadow-sm border border-amber-200/80 hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-base font-bold text-amber-900">تحتاج متابعة</span>
+                        <div class="p-2 bg-amber-500 text-white rounded-2xl shadow-sm">
+                            <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-extrabold text-amber-950" id="stat-followup-tasks">0</div>
+                    <p class="text-xs text-amber-800 mt-1.5 font-medium">تتطلب إجراءً لاحقاً</p>
+                </div>
+
+                <div onclick="switchTab('attendance')" class="cursor-pointer bg-gradient-to-br from-rose-50 to-pink-100/70 p-5 rounded-3xl shadow-sm border border-rose-200/80 hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-base font-bold text-rose-900">الحضور اليوم</span>
+                        <div class="p-2 bg-rose-500 text-white rounded-2xl shadow-sm">
+                            <i data-lucide="user-check" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-extrabold text-rose-950" id="stat-attendance-today">0</div>
+                    <p class="text-xs text-rose-800 mt-1.5 font-medium truncate" id="stat-attendance-breakdown">غياب / تأخر / تحرير</p>
+                </div>
+
+                <div onclick="switchTab('sessions')" class="cursor-pointer bg-gradient-to-br from-violet-50 to-purple-100/70 p-5 rounded-3xl shadow-sm border border-violet-200/80 hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-base font-bold text-violet-900">الجلسات</span>
+                        <div class="p-2 bg-violet-500 text-white rounded-2xl shadow-sm">
+                            <i data-lucide="message-square" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-extrabold text-violet-950" id="stat-sessions">0</div>
+                    <p class="text-xs text-violet-700 mt-1.5 font-medium">طلاب، أهالي، معلمين</p>
+                </div>
+
+                <div onclick="switchTab('events')" class="cursor-pointer bg-gradient-to-br from-emerald-50 to-teal-100/70 p-5 rounded-3xl shadow-sm border border-emerald-200/80 hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-base font-bold text-emerald-900">الأحداث</span>
+                        <div class="p-2 bg-emerald-500 text-white rounded-2xl shadow-sm">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-extrabold text-emerald-950" id="stat-events">0</div>
+                    <p class="text-xs text-emerald-700 mt-1.5 font-medium">مواقف خاصة</p>
+                </div>
+            </div>
+
+            <!-- شبكة العرض السريع في لوحة التحكم -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- المهام ذات الأولوية / المتابعة -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200/70 p-6">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2.5">
+                            <span class="p-2 bg-sky-100 text-sky-600 rounded-xl"><i data-lucide="list-todo" class="w-5 h-5"></i></span>
+                            <span>أبرز المهام والمتابعات</span>
+                        </h3>
+                        <button onclick="switchTab('tasks')" class="text-sm text-sky-600 hover:text-sky-800 font-semibold bg-sky-50 px-3 py-1 rounded-xl">الكل</button>
+                    </div>
+                    <div id="dashboard-tasks-list" class="space-y-3.5"></div>
+                </div>
+
+                <!-- سجل الحضور والانصراف السريع -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200/70 p-6">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2.5">
+                            <span class="p-2 bg-rose-100 text-rose-600 rounded-xl"><i data-lucide="user-check" class="w-5 h-5"></i></span>
+                            <span>سجل الحضور والانصراف</span>
+                        </h3>
+                        <button onclick="switchTab('attendance')" class="text-sm text-rose-600 hover:text-rose-800 font-semibold bg-rose-50 px-3 py-1 rounded-xl">السجل</button>
+                    </div>
+                    <div id="dashboard-attendance-list" class="space-y-3.5"></div>
+                </div>
+
+                <!-- أحدث التوثيقات (جلسات وأحداث) -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200/70 p-6">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2.5">
+                            <span class="p-2 bg-violet-100 text-violet-600 rounded-xl"><i data-lucide="history" class="w-5 h-5"></i></span>
+                            <span>أحدث الجلسات والأحداث</span>
+                        </h3>
+                        <button onclick="switchTab('sessions')" class="text-sm text-violet-600 hover:text-violet-800 font-semibold bg-violet-50 px-3 py-1 rounded-xl">الجلسات</button>
+                    </div>
+                    <div id="dashboard-recent-logs" class="space-y-3.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 2. قسم المهام اليومية والمتابعة (Tasks) -->
+        <!-- ========================================== -->
+        <section id="tab-tasks" class="tab-content hidden fade-in space-y-6">
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex flex-wrap gap-2.5" id="task-filters">
+                    <button onclick="filterTasks('all')" class="task-filter-btn active px-4 py-2 rounded-2xl text-base font-semibold bg-teal-600 text-white shadow-sm">الكل</button>
+                    <button onclick="filterTasks('قيد التنفيذ')" class="task-filter-btn px-4 py-2 rounded-2xl text-base font-medium bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100">قيد التنفيذ</button>
+                    <button onclick="filterTasks('يحتاج متابعة')" class="task-filter-btn px-4 py-2 rounded-2xl text-base font-medium bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">يحتاج متابعة</button>
+                    <button onclick="filterTasks('تم الإنجاز')" class="task-filter-btn px-4 py-2 rounded-2xl text-base font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">تم الإنجاز</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <select id="task-sort" onchange="renderTasks()" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold text-slate-700 focus:outline-none focus:border-teal-500">
+                        <option value="newest">الترتيب: الأحدث أولاً</option>
+                        <option value="priority">الترتيب: حسب الأولوية (الأعلى)</option>
+                    </select>
+                    <button onclick="openModal('taskModal')" class="flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-600 text-white px-5 py-2.5 rounded-2xl text-base font-semibold shadow-sm">
+                        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                        <span>إضافة مهمة جديدة</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="tasks-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3. قسم توثيق الجلسات (Sessions) -->
+        <!-- ========================================== -->
+        <section id="tab-sessions" class="tab-content hidden fade-in space-y-6">
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200/70 flex flex-col md:flex-row gap-4 justify-between">
+                <div class="flex flex-col sm:flex-row gap-3.5 flex-1">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute right-4 top-3.5"></i>
+                        <input type="text" id="session-search" oninput="renderSessions()" placeholder="ابحث باسم الطالب، ولي الأمر، أو المعلم..." class="w-full pr-11 pl-4 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-violet-500 focus:bg-white">
+                    </div>
+                    <select id="session-type-filter" onchange="renderSessions()" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-base font-medium text-slate-700 focus:outline-none focus:border-violet-500">
+                        <option value="all">جميع أنواع الجلسات</option>
+                        <option value="طالب">🔵 جلسة مع طالب</option>
+                        <option value="ولي أمر">🟣 جلسة مع ولي أمر</option>
+                        <option value="معلم">🟢 جلسة مع معلم</option>
+                    </select>
+                </div>
+                <button onclick="openModal('sessionModal')" class="flex items-center justify-center gap-2 bg-violet-600 hover:bg-violet-700 text-white px-5 py-2.5 rounded-2xl text-base font-semibold shrink-0 shadow-sm">
+                    <i data-lucide="file-plus" class="w-5 h-5"></i>
+                    <span>توثيق جلسة جديدة</span>
+                </button>
+            </div>
+
+            <div id="sessions-container" class="space-y-5"></div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 4. قسم الأحداث الخاصة (Special Events) -->
+        <!-- ========================================== -->
+        <section id="tab-events" class="tab-content hidden fade-in space-y-6">
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200/70 flex flex-col md:flex-row gap-4 justify-between">
+                <div class="flex flex-col sm:flex-row gap-3.5 flex-1">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute right-4 top-3.5"></i>
+                        <input type="text" id="event-search" oninput="renderEvents()" placeholder="ابحث بالاسم أو تفاصيل الحدث..." class="w-full pr-11 pl-4 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-amber-500 focus:bg-white">
+                    </div>
+                    <select id="event-cat-filter" onchange="renderEvents()" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-base font-medium text-slate-700 focus:outline-none focus:border-amber-500">
+                        <option value="all">جميع التصنيفات</option>
+                        <option value="إيجابي / تميز">🌟 إيجابي / تميز</option>
+                        <option value="سلوكي">🌸 سلوكي</option>
+                        <option value="أكاديمي">📘 أكاديمي</option>
+                        <option value="طارئ">🚨 طارئ / تنبيه</option>
+                    </select>
+                </div>
+                <button onclick="openModal('eventModal')" class="flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 text-white px-5 py-2.5 rounded-2xl text-base font-semibold shrink-0 shadow-sm">
+                    <i data-lucide="bookmark-plus" class="w-5 h-5"></i>
+                    <span>تسجيل حدث خاص</span>
+                </button>
+            </div>
+
+            <div id="events-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 4.5 قسم الحضور والانصراف (Attendance & Early Release) -->
+        <!-- ========================================== -->
+        <section id="tab-attendance" class="tab-content hidden fade-in space-y-6">
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200/70 flex flex-col lg:flex-row gap-4 justify-between">
+                <div class="flex flex-wrap gap-2" id="attendance-filters">
+                    <button onclick="filterAttendance('all')" class="att-filter-btn active px-4 py-2 rounded-2xl text-base font-semibold bg-teal-600 text-white shadow-sm">الكل</button>
+                    <button onclick="filterAttendance('غياب')" class="att-filter-btn px-4 py-2 rounded-2xl text-base font-medium bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100">🔴 غياب</button>
+                    <button onclick="filterAttendance('تأخر')" class="att-filter-btn px-4 py-2 rounded-2xl text-base font-medium bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">🟠 تأخر</button>
+                    <button onclick="filterAttendance('تحرير')" class="att-filter-btn px-4 py-2 rounded-2xl text-base font-medium bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100">🟣 تحرير خلال الدوام</button>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1 sm:w-64">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute right-4 top-3"></i>
+                        <input type="text" id="attendance-search" oninput="renderAttendance()" placeholder="ابحث بالاسم، الصف، السبب..." class="w-full pr-11 pl-4 py-2 bg-slate-50 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-indigo-500 focus:bg-white">
+                    </div>
+                    <button onclick="openModal('attendanceModal')" class="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-2xl text-base font-semibold shrink-0 shadow-sm">
+                        <i data-lucide="user-plus" class="w-5 h-5"></i>
+                        <span>تسجيل حالة جديدة</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="attendance-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 5. قسم دليل الطلاب والمعلمين (Directory) -->
+        <!-- ========================================== -->
+        <section id="tab-directory" class="tab-content hidden fade-in space-y-6">
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200/70 flex flex-col sm:flex-row gap-4 justify-between">
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute right-4 top-3.5"></i>
+                    <input type="text" id="directory-search" oninput="renderDirectory()" placeholder="ابحث بالاسم أو الصف..." class="w-full pr-11 pl-4 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-teal-500 focus:bg-white">
+                </div>
+                <button onclick="openModal('personModal')" class="flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-700 text-white px-5 py-2.5 rounded-2xl text-base font-semibold shrink-0 shadow-sm">
+                    <i data-lucide="user-plus" class="w-5 h-5"></i>
+                    <span>إضافة ملف شخص</span>
+                </button>
+            </div>
+
+            <div id="directory-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+    </main>
+
+    <!-- شريط التنقل السفلي للهواتف -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-teal-100 flex justify-around items-center py-2 z-20 shadow-lg">
+        <button onclick="switchTab('dashboard')" id="m-nav-dashboard" class="m-nav-btn flex flex-col items-center gap-1 p-1 text-teal-600">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+            <span class="text-[11px] font-bold">الرئيسية</span>
+        </button>
+        <button onclick="switchTab('tasks')" id="m-nav-tasks" class="m-nav-btn flex flex-col items-center gap-1 p-1 text-slate-500">
+            <i data-lucide="check-square" class="w-5 h-5"></i>
+            <span class="text-[11px] font-semibold">المهام</span>
+        </button>
+        <button onclick="switchTab('attendance')" id="m-nav-attendance" class="m-nav-btn flex flex-col items-center gap-1 p-1 text-slate-500">
+            <i data-lucide="user-check" class="w-5 h-5"></i>
+            <span class="text-[11px] font-semibold">الحضور</span>
+        </button>
+        <button onclick="switchTab('sessions')" id="m-nav-sessions" class="m-nav-btn flex flex-col items-center gap-1 p-1 text-slate-500">
+            <i data-lucide="users" class="w-5 h-5"></i>
+            <span class="text-[11px] font-semibold">الجلسات</span>
+        </button>
+        <button onclick="switchTab('events')" id="m-nav-events" class="m-nav-btn flex flex-col items-center gap-1 p-1 text-slate-500">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            <span class="text-[11px] font-semibold">الأحداث</span>
+        </button>
+        <button onclick="switchTab('directory')" id="m-nav-directory" class="m-nav-btn flex flex-col items-center gap-1 p-1 text-slate-500">
+            <i data-lucide="contact" class="w-5 h-5"></i>
+            <span class="text-[11px] font-semibold">الدليل</span>
+        </button>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- النوافذ المنبثقة (Modals) لإضافة البيانات -->
+    <!-- ========================================== -->
+
+    <!-- 1. نافذة إضافة مهمة -->
+    <div id="taskModal" class="modal fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl border border-sky-100 fade-in">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                <h3 class="font-bold text-xl text-sky-900 flex items-center gap-2">
+                    <span class="p-2 bg-sky-100 text-sky-600 rounded-xl"><i data-lucide="check-square" class="w-5 h-5"></i></span>
+                    <span id="taskModalTitle">إضافة مهمة / متابعة جديدة</span>
+                </h3>
+                <button onclick="closeModal('taskModal')" class="text-slate-400 hover:text-slate-600 p-1"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <form onsubmit="addTask(event)" class="space-y-4">
+                <input type="hidden" id="task-edit-id">
+                <div>
+                    <label class="block text-base font-semibold text-slate-700 mb-1.5">عنوان المهمة *</label>
+                    <input type="text" id="task-title" required placeholder="مثال: التواصل مع ولي أمر الطالب أحمد..." class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-sky-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-base font-semibold text-slate-700 mb-1.5">التاريخ المستهدف</label>
+                        <input type="date" id="task-date" required class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-base font-semibold text-slate-700 mb-1.5">الأولوية</label>
+                        <select id="task-priority" class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-sky-500">
+                            <option value="عادية">عادية</option>
+                            <option value="عالية">عالية</option>
+                            <option value="عاجلة">عاجلة</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-base font-semibold text-slate-700 mb-1.5">الحالة الأولية</label>
+                    <select id="task-status" class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-sky-500">
+                        <option value="قيد التنفيذ">قيد التنفيذ</option>
+                        <option value="يحتاج متابعة">يحتاج متابعة</option>
+                        <option value="تم الإنجاز">تم الإنجاز</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-base font-semibold text-slate-700 mb-1.5">ملاحظات إضافية</label>
+                    <textarea id="task-notes" rows="2" placeholder="أي تفاصيل مساعدة..." class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-sky-500"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-3">
+                    <button type="button" onclick="closeModal('taskModal')" class="px-5 py-2.5 rounded-2xl text-base font-semibold text-slate-600 hover:bg-slate-100">إلغاء</button>
+                    <button type="submit" id="taskSubmitBtn" class="px-6 py-2.5 rounded-2xl text-base font-semibold bg-sky-500 hover:bg-sky-600 text-white shadow-sm">حفظ المهمة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. نافذة توثيق جلسة -->
+    <div id="sessionModal" class="modal fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-7 shadow-2xl border border-violet-100 fade-in max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                <h3 class="font-bold text-xl text-violet-900 flex items-center gap-2">
+                    <span class="p-2 bg-violet-100 text-violet-600 rounded-xl"><i data-lucide="users" class="w-5 h-5"></i></span>
+                    <span id="sessionModalTitle">توثيق جلسة جديدة</span>
+                </h3>
+                <button onclick="closeModal('sessionModal')" class="text-slate-400 hover:text-slate-600 p-1"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <form onsubmit="addSession(event)" class="space-y-4">
+                <input type="hidden" id="session-edit-id">
+                <div class="grid grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-base font-semibold text-slate-700 mb-1.5">طرف الجلسة *</label>
+                        <select id="session-type" required class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-violet-500">
+                            <option value="طالب">طالب</option>
+                            <option value="ولي أمر">ولي أمر (الأهل)</option>
+                            <option value="معلم">معلم</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-base font-semibold text-slate-700 mb-1.5">تاريخ الجلسة *</label>
+                        <input type="date" id="session-date" required class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-violet-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-base font-semibold text-slate-700 mb-1.5">الاسم الكامل *</label>
+                        <input type="text" id="session-person" list="people-datalist" required placeholder="اختر أو اكتب الاسم..." class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-violet-500">
+                    </div>
+                    <div>
+                        <label class="block text-base font-semibold text-slate-700 mb-1.5">الصف / التخصص</label>
+                        <input type="text" id="session-grade" placeholder="مثال: الثامن ب / معلم رياضيات" class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-violet-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-base font-semibold text-slate-700 mb-1.5">ملخص ما دار في الجلسة *</label>
+                    <textarea id="session-summary" rows="3" required placeholder="اكتب النقاط الرئيسية التي تمت مناقشتها..." class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-violet-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-base font-semibold text-slate-700 mb-1.5">الإجراء القادم / المتابعة المطلوبة</label>
+                    <input type="text" id="session-followup" placeholder="مثال: مراقبة تحسن السلوك خلال أسبوع..." class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-violet-500">
+                </div>
+                <div class="flex items-center gap-2.5 bg-violet-50/70 p-3.5 rounded-2xl border border-violet-100" id="session-auto-task-wrapper">
+                    <input type="checkbox" id="session-create-task" class="w-5 h-5 rounded text-violet-600 focus:ring-violet-500">
+                    <label for="session-create-task" class="text-sm font-medium text-violet-900 cursor-pointer">إضافة الإجراء القادم تلقائياً إلى قائمة "المهام والمتابعة"</label>
+                </div>
+                <div class="flex justify-end gap-3 pt-3">
+                    <button type="button" onclick="closeModal('sessionModal')" class="px-5 py-2.5 rounded-2xl text-base font-semibold text-slate-600 hover:bg-slate-100">إلغاء</button>
+                    <button type="submit" id="sessionSubmitBtn" class="px-6 py-2.5 rounded-2xl text-base font-semibold bg-violet-600 hover:bg-violet-700 text-white shadow-sm">حفظ الجلسة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. نافذة تسجيل حدث خاص -->
+    <div id="eventModal" class="modal fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-7 shadow-2xl border border-amber-100 fade-in max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                <h3 class="font-bold text-xl text-amber-900 flex items-center gap-2">
+                    <span class="p-2 bg-amber-100 text-amber-600 rounded-xl"><i data-lucide="sparkles" class="w-5 h-5"></i></span>
+                    <span id="eventModalTitle">توثيق حدث خاص</span>
+                </h3>
+                <button onclick="closeModal('eventModal')" class="text-slate-400 hover:text-slate-600 p-1"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <form onsubmit="addEvent(event)" class="space-y-4">
+                <input type="hidden" id="event-edit-id">
+                <div class="grid grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-base font-semibold text-slate-700 mb-1.5">تصنيف الحدث *</label>
+                        <select id="event-category" required class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-amber-500">
+                            <option value="إيجابي / تميز">🌟 إيجابي / تميز</option>
+                            <option value="سلوكي">🌸 سلوكي</option>
+                            <option value="أكاديمي">📘 أكاديمي</option>
+                            <option value="طارئ">🚨 طارئ / تنبيه</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-base font-semibold text-slate-700 mb-1.5">التاريخ *</label>
+                        <input type="date" id="event-date" required class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-base font-semibold text-slate-700 mb-1.5">الشخص المعني *</label>
+                        <input type="text" id="event-person" list="people-datalist" required placeholder="اسم الطالب أو المعلم..." class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-base font-semibold text-slate-700 mb-1.5">الصفة</label>
+                        <select id="event-role" class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-amber-500">
+                            <option value="طالب">طالب</option>
+                            <option value="معلم الصف">معلم الصف</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-base font-semibold text-slate-700 mb-1.5">تفاصيل الحدث / الموقف *</label>
+                    <textarea id="event-desc" rows="3" required placeholder="صف الموقف بدقة وكيف تم التعامل معه..." class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-amber-500"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-3">
+                    <button type="button" onclick="closeModal('eventModal')" class="px-5 py-2.5 rounded-2xl text-base font-semibold text-slate-600 hover:bg-slate-100">إلغاء</button>
+                    <button type="submit" id="eventSubmitBtn" class="px-6 py-2.5 rounded-2xl text-base font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-sm">حفظ الحدث</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3.5 نافذة تسجيل الحضور والانصراف (غياب / تأخر / تحرير) -->
+    <div id="attendanceModal" class="modal fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-7 shadow-2xl border border-indigo-100 fade-in max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                <h3 class="font-bold text-xl text-indigo-950 flex items-center gap-2">
+                    <span class="p-2 bg-indigo-100 text-indigo-600 rounded-xl"><i data-lucide="user-check" class="w-5 h-5"></i></span>
+                    <span id="attendanceModalTitle">تسجيل غياب / تأخر / تحرير طالب</span>
+                </h3>
+                <button onclick="closeModal('attendanceModal')" class="text-slate-400 hover:text-slate-600 p-1"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <form onsubmit="addAttendance(event)" class="space-y-4">
+                <input type="hidden" id="att-edit-id">
+                <div>
+                    <label class="block text-base font-semibold text-slate-700 mb-2">نوع الحالة *</label>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="att-type" value="غياب" checked onchange="toggleAttendanceFields()" class="peer sr-only">
+                            <div class="p-3 rounded-2xl border-2 border-slate-200 text-center font-bold text-slate-600 peer-checked:border-rose-500 peer-checked:bg-rose-50 peer-checked:text-rose-800 transition-all">
+                                🔴 غياب
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="att-type" value="تأخر" onchange="toggleAttendanceFields()" class="peer sr-only">
+                            <div class="p-3 rounded-2xl border-2 border-slate-200 text-center font-bold text-slate-600 peer-checked:border-amber-500 peer-checked:bg-amber-50 peer-checked:text-amber-800 transition-all">
+                                🟠 تأخر
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="att-type" value="تحرير" onchange="toggleAttendanceFields()" class="peer sr-only">
+                            <div class="p-3 rounded-2xl border-2 border-slate-200 text-center font-bold text-slate-600 peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:text-indigo-800 transition-all">
+                                🟣 تحرير
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-base font-semibold text-slate-700 mb-1.5">اسم الطالب *</label>
+                        <input type="text" id="att-student" list="students-datalist" oninput="autoFillStudentGrade(this.value)" required placeholder="اختر أو اكتب اسم الطالب..." class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-base font-semibold text-slate-700 mb-1.5">الصف / الشعبة *</label>
+                        <input type="text" id="att-grade" required placeholder="مثال: الثامن ب" class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-base font-semibold text-slate-700 mb-1.5">التاريخ *</label>
+                        <input type="date" id="att-date" required class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-base font-semibold text-slate-700 mb-1.5" id="att-time-label">وقت التسجيل</label>
+                        <input type="time" id="att-time" class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+
+                <div id="att-delay-wrapper" class="hidden bg-amber-50/70 p-3.5 rounded-2xl border border-amber-200">
+                    <label class="block text-sm font-bold text-amber-900 mb-1.5">تفاصيل التأخر (صباحي / عن الحصة / المدة)</label>
+                    <input type="text" id="att-delay-duration" placeholder="مثال: تأخر صباحي 20 دقيقة / تأخر عن الحصة الثالثة..." class="w-full px-4 py-2 bg-white border border-amber-200 rounded-xl text-base focus:outline-none focus:border-amber-500">
+                </div>
+
+                <div id="att-release-wrapper" class="hidden bg-indigo-50/80 p-4 rounded-2xl border border-indigo-200 space-y-3">
+                    <div>
+                        <label class="block text-base font-bold text-indigo-950 mb-1.5">مع من تم التحرير؟ *</label>
+                        <input type="text" id="att-released-with" placeholder="مثال: الأب (سامي محمود) / الأم / بموافقة هاتفية من ولي الأمر..." class="w-full px-4 py-2.5 bg-white border border-indigo-200 rounded-xl text-base focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-indigo-900 mb-1">رقم هاتف المستلم / ملاحظة التحرير (اختياري)</label>
+                        <input type="text" id="att-release-contact" placeholder="رقم الهاتف أو رقم إشعار المغادرة..." class="w-full px-4 py-2 bg-white border border-indigo-200 rounded-xl text-base focus:outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-base font-semibold text-slate-700 mb-1.5">السبب *</label>
+                    <div class="flex flex-wrap gap-1.5 mb-2">
+                        <button type="button" onclick="setAttReason('ظرف صحي / مرضي')" class="text-xs font-semibold px-3 py-1 rounded-xl bg-slate-100 hover:bg-teal-100 text-slate-700 hover:text-teal-900 transition-colors">ظرف صحي / مرضي</button>
+                        <button type="button" onclick="setAttReason('موعد طبي')" class="text-xs font-semibold px-3 py-1 rounded-xl bg-slate-100 hover:bg-teal-100 text-slate-700 hover:text-teal-900 transition-colors">موعد طبي</button>
+                        <button type="button" onclick="setAttReason('ظرف عائلي طارئ')" class="text-xs font-semibold px-3 py-1 rounded-xl bg-slate-100 hover:bg-teal-100 text-slate-700 hover:text-teal-900 transition-colors">ظرف عائلي</button>
+                        <button type="button" onclick="setAttReason('بدون عذر مسبق')" class="text-xs font-semibold px-3 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 transition-colors">بدون عذر</button>
+                        <button type="button" onclick="setAttReason('تأخر المواصلات')" class="text-xs font-semibold px-3 py-1 rounded-xl bg-slate-100 hover:bg-teal-100 text-slate-700 hover:text-teal-900 transition-colors">المواصلات</button>
+                    </div>
+                    <textarea id="att-reason" rows="2" required placeholder="اكتب سبب الغياب أو التأخر أو التحرير بوضوح..." class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-indigo-500"></textarea>
+                </div>
+
+                <div class="flex items-center gap-2.5 bg-amber-50/80 p-3.5 rounded-2xl border border-amber-200/80" id="att-auto-task-wrapper">
+                    <input type="checkbox" id="att-create-task" class="w-5 h-5 rounded text-amber-600 focus:ring-amber-500">
+                    <label for="att-create-task" class="text-sm font-medium text-amber-950 cursor-pointer">إضافة مهمة متابعة تلقائية للتواصل مع ولي الأمر</label>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-3">
+                    <button type="button" onclick="closeModal('attendanceModal')" class="px-5 py-2.5 rounded-2xl text-base font-semibold text-slate-600 hover:bg-slate-100">إلغاء</button>
+                    <button type="submit" id="attendanceSubmitBtn" class="px-6 py-2.5 rounded-2xl text-base font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">حفظ السجل</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. نافذة إضافة شخص للدليل -->
+    <div id="personModal" class="modal fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl border border-teal-100 fade-in">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                <h3 class="font-bold text-xl text-teal-900 flex items-center gap-2">
+                    <span class="p-2 bg-teal-100 text-teal-600 rounded-xl"><i data-lucide="user-plus" class="w-5 h-5"></i></span>
+                    <span id="personModalTitle">إضافة ملف إلى الدليل</span>
+                </h3>
+                <button onclick="closeModal('personModal')" class="text-slate-400 hover:text-slate-600 p-1"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <form onsubmit="addPerson(event)" class="space-y-4">
+                <input type="hidden" id="person-edit-id">
+                <div>
+                    <label class="block text-base font-semibold text-slate-700 mb-1.5">الاسم الكامل *</label>
+                    <input type="text" id="person-name" required placeholder="الاسم الثلاثي..." class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-teal-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-base font-semibold text-slate-700 mb-1.5">الصفة *</label>
+                        <select id="person-role" class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-teal-500">
+                            <option value="طالب">طالب</option>
+                            <option value="ولي أمر">ولي أمر</option>
+                            <option value="معلم">معلم</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-base font-semibold text-slate-700 mb-1.5">الصف / المادة</label>
+                        <input type="text" id="person-grade" placeholder="مثال: السابع أ" class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-teal-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-base font-semibold text-slate-700 mb-1.5">رقم الهاتف للتواصل</label>
+                    <input type="tel" id="person-phone" placeholder="05X-XXXXXXX" class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-teal-500 text-left" dir="ltr">
+                </div>
+                <div>
+                    <label class="block text-base font-semibold text-slate-700 mb-1.5">ملاحظات عامة</label>
+                    <textarea id="person-notes" rows="2" placeholder="معلومات هامة عن الحالة..." class="w-full px-4 py-2.5 border border-slate-200 rounded-2xl text-base focus:outline-none focus:border-teal-500"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-3">
+                    <button type="button" onclick="closeModal('personModal')" class="px-5 py-2.5 rounded-2xl text-base font-semibold text-slate-600 hover:bg-slate-100">إلغاء</button>
+                    <button type="submit" id="personSubmitBtn" class="px-6 py-2.5 rounded-2xl text-base font-semibold bg-teal-600 hover:bg-teal-700 text-white shadow-sm">حفظ الملف</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. نافذة إدارة البيانات -->
+    <div id="settingsModal" class="modal fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-slate-100 fade-in">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                <h3 class="font-bold text-xl text-slate-800">إدارة بيانات التطبيق</h3>
+                <button onclick="closeModal('settingsModal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <p class="text-base text-slate-600 mb-5 leading-relaxed">
+                يتم حفظ جميع سجلاتك محلياً في متصفحك لضمان الخصوصية والسرعة. يمكنك تثبيت التطبيق على هاتفك أو تصدير نسخة احتياطية في أي وقت.
+            </p>
+            <div class="space-y-3">
+                <button onclick="closeModal('settingsModal'); openModal('installHelpModal');" class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-2xl text-base font-semibold">
+                    <i data-lucide="smartphone" class="w-5 h-5"></i>
+                    <span>طريقة التثبيت على شاشة الهاتف</span>
+                </button>
+                <button onclick="exportDataCSV(); closeModal('settingsModal');" class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-teal-600 hover:bg-teal-700 text-white rounded-2xl text-base font-semibold">
+                    <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                    <span>تصدير كافة السجلات كملف CSV</span>
+                </button>
+                <button onclick="resetToSampleData()" class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-2xl text-base font-semibold">
+                    <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                    <span>استعادة البيانات التجريبية الافتراضية</span>
+                </button>
+                <button onclick="clearAllData()" class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-2xl text-base font-semibold">
+                    <i data-lucide="trash-2" class="w-5 h-5"></i>
+                    <span>مسح جميع البيانات والبدء من الصفر</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. نافذة شرح التثبيت على الهاتف -->
+    <div id="installHelpModal" class="modal fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-teal-100 fade-in max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                <h3 class="font-bold text-xl text-teal-900 flex items-center gap-2">
+                    <i data-lucide="smartphone" class="w-6 h-6 text-teal-600"></i>
+                    <span>تثبيت التطبيق على هاتفك</span>
+                </h3>
+                <button onclick="closeModal('installHelpModal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <div class="space-y-4 text-sm text-slate-700">
+                <div class="bg-emerald-50/80 p-4 rounded-2xl border border-emerald-200">
+                    <h4 class="font-bold text-base text-emerald-950 mb-1.5">🤖 لهواتف أندرويد (متصفح Chrome):</h4>
+                    <ol class="list-decimal list-inside space-y-1 text-emerald-900">
+                        <li>افتح رابط التطبيق في متصفح <strong>Chrome</strong>.</li>
+                        <li>اضغط على النقاط الثلاث <strong>(⋮)</strong> في أعلى الزاوية.</li>
+                        <li>اختر <strong>"الإضافة إلى الشاشة الرئيسية"</strong> أو <strong>"تثبيت التطبيق"</strong>.</li>
+                    </ol>
+                </div>
+                <div class="bg-sky-50/80 p-4 rounded-2xl border border-sky-200">
+                    <h4 class="font-bold text-base text-sky-950 mb-1.5">🍎 لهواتف آيفون (متصفح Safari):</h4>
+                    <ol class="list-decimal list-inside space-y-1 text-sky-900">
+                        <li>افتح رابط التطبيق في متصفح <strong>Safari</strong>.</li>
+                        <li>اضغط على أيقونة المشاركة <strong>(مربع يخرج منه سهم)</strong> في الأسفل.</li>
+                        <li>مرر للأسفل واختر <strong>"إضافة إلى الصفحة الرئيسية" (Add to Home Screen)</strong>.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="mt-5 flex justify-end">
+                <button onclick="closeModal('installHelpModal')" class="px-6 py-2.5 rounded-2xl text-base font-semibold bg-teal-600 text-white">فهمت ذلك</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- قائمة الإكمال التلقائي للأسماء -->
+    <datalist id="people-datalist"></datalist>
+    <datalist id="students-datalist"></datalist>
+
+    <!-- إشعار Toast عائم -->
+    <div id="toast" class="fixed bottom-24 md:bottom-8 left-6 bg-teal-900 text-white px-5 py-3.5 rounded-2xl shadow-xl text-base font-semibold flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 z-50">
+        <i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-300"></i>
+        <span id="toast-msg">تم الحفظ بنجاح</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- البرمجة والمنطق (JavaScript) -->
+    <!-- ========================================== -->
+    <script>
+        // البيانات الافتراضية التجريبية
+        const defaultData = {
+            tasks: [
+                {
+                    id: 1,
+                    title: 'متابعة خطة تحسين السلوك للطالب كريم محمود',
+                    date: new Date().toISOString().split('T')[0],
+                    priority: 'عالية',
+                    status: 'يحتاج متابعة',
+                    notes: 'التنسيق مع مربي الصف الثامن ب لمراجعة التزامه بالحصص.'
+                },
+                {
+                    id: 2,
+                    title: 'إعداد تقرير الحضور والغياب الأسبوعي',
+                    date: new Date().toISOString().split('T')[0],
+                    priority: 'عادية',
+                    status: 'قيد التنفيذ',
+                    notes: 'تسليم التقرير لإدارة المدرسة يوم الخميس.'
+                },
+                {
+                    id: 3,
+                    title: 'الاتصال بوالدة الطالبة سارة لترتيب موعد لقاء',
+                    date: new Date(Date.now() - 86400000).toISOString().split('T')[0],
+                    priority: 'عاجلة',
+                    status: 'تم الإنجاز',
+                    notes: 'تم الاتصال وتحديد الموعد يوم الأحد الساعة 10 صباحاً.'
+                }
+            ],
+            sessions: [
+                {
+                    id: 101,
+                    type: 'طالب',
+                    person: 'كريم محمود',
+                    grade: 'الثامن ب',
+                    date: new Date().toISOString().split('T')[0],
+                    summary: 'جلسة إرشادية فردية حول تراجع التحصيل الدراسي في مادة الرياضيات وكثرة التشتت داخل الصف.',
+                    followup: 'تخصيص مقعد في الصف الأول ومتابعة واجباته لمدة أسبوعين.'
+                },
+                {
+                    id: 102,
+                    type: 'ولي أمر',
+                    person: 'أ. سامي العلي (والد الطالبة ليان)',
+                    grade: 'السابع أ',
+                    date: new Date(Date.now() - 86400000).toISOString().split('T')[0],
+                    summary: 'مناقشة قلق الطالبة من الامتحانات وكيفية دعمها نفسياً في المنزل دون ضغط.',
+                    followup: 'تزويد ولي الأمر بإرشادات تنظيم وقت الدراسة.'
+                },
+                {
+                    id: 103,
+                    type: 'معلم',
+                    person: 'أ. هدى النجار',
+                    grade: 'معلمة اللغة العربية',
+                    date: new Date(Date.now() - 172800000).toISOString().split('T')[0],
+                    summary: 'تنسيق آلية دمج الطلاب الخجولين في الأنشطة الإذاعية والمسرحية.',
+                    followup: 'ترشيح 3 طلاب للمشاركة في الإذاعة الصباحية القادمة.'
+                }
+            ],
+            events: [
+                {
+                    id: 201,
+                    category: 'إيجابي / تميز',
+                    person: 'ليان سامي',
+                    role: 'طالب',
+                    date: new Date().toISOString().split('T')[0],
+                    desc: 'مبادرة رائعة بمساعدة زميلتها الجديدة في الاندماج وشرح الدروس الفائتة لها.'
+                },
+                {
+                    id: 202,
+                    category: 'سلوكي',
+                    person: 'كريم محمود',
+                    role: 'طالب',
+                    date: new Date(Date.now() - 86400000).toISOString().split('T')[0],
+                    desc: 'مشادة كلامية بسيطة في الساحة أثناء الاستراحة، تم احتواء الموقف والصلح بين الطرفين.'
+                },
+                {
+                    id: 203,
+                    category: 'أكاديمي',
+                    person: 'طارق زياد',
+                    role: 'طالب',
+                    date: new Date(Date.now() - 172800000).toISOString().split('T')[0],
+                    desc: 'تحسن ملحوظ في اختبار العلوم بعد الالتزام بمجموعات التقوية.'
+                }
+            ],
+            people: [
+                {
+                    id: 301,
+                    name: 'كريم محمود',
+                    role: 'طالب',
+                    grade: 'الثامن ب',
+                    phone: '050-1234567',
+                    notes: 'يحتاج إلى تشجيع مستمر ومتابعة أسرية.'
+                },
+                {
+                    id: 302,
+                    name: 'ليان سامي',
+                    role: 'طالب',
+                    grade: 'السابع أ',
+                    phone: '052-9876543',
+                    notes: 'طالبة متفوقة ولديها مهارات قيادية.'
+                },
+                {
+                    id: 303,
+                    name: 'أ. هدى النجار',
+                    role: 'معلم',
+                    grade: 'اللغة العربية',
+                    phone: '054-5554433',
+                    notes: 'مربية صف السابع أ ومتعاونة جداً في الحالات الإرشادية.'
+                }
+            ],
+            attendance: [
+                {
+                    id: 401,
+                    type: 'تحرير',
+                    student: 'ليان سامي',
+                    grade: 'السابع أ',
+                    date: new Date().toISOString().split('T')[0],
+                    time: '11:15',
+                    reason: 'موعد طبي طارئ لطب الأسنان.',
+                    releasedWith: 'والدها (أ. سامي العلي)',
+                    releaseContact: '052-9876543',
+                    delayDuration: ''
+                },
+                {
+                    id: 402,
+                    type: 'تأخر',
+                    student: 'كريم محمود',
+                    grade: 'الثامن ب',
+                    date: new Date().toISOString().split('T')[0],
+                    time: '08:25',
+                    reason: 'تأخر في الاستيقاظ وازدحام المواصلات.',
+                    releasedWith: '',
+                    releaseContact: '',
+                    delayDuration: 'تأخر صباحي 25 دقيقة'
+                },
+                {
+                    id: 403,
+                    type: 'غياب',
+                    student: 'طارق زياد',
+                    grade: 'الثامن ب',
+                    date: new Date().toISOString().split('T')[0],
+                    time: '08:30',
+                    reason: 'ارتفاع في درجة الحرارة (إبلاغ هاتفي من الأم).',
+                    releasedWith: '',
+                    releaseContact: '',
+                    delayDuration: ''
+                }
+            ]
+        };
+
+        let appData = {
+            tasks: [],
+            sessions: [],
+            events: [],
+            people: [],
+            attendance: []
+        };
+        let currentTaskFilter = 'all';
+        let currentAttendanceFilter = 'all';
+
+        // إنشاء ملف Manifest ديناميكي لدعم التثبيت على أندرويد و Chrome
+        function setupDynamicManifest() {
+            const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23g)'/%3E%3Cg transform='translate(96, 96) scale(13.33)' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/g%3E%3C/svg%3E";
+            const manifest = {
+                name: "يومياتي التربوية",
+                short_name: "يومياتي",
+                description: "نظام المتابعة والتوثيق التربوي اليومي",
+                start_url: window.location.href,
+                display: "standalone",
+                background_color: "#FAF8F5",
+                theme_color: "#0d9488",
+                icons: [
+                    { src: iconSvg, sizes: "192x192", type: "image/svg+xml" },
+                    { src: iconSvg, sizes: "512x512", type: "image/svg+xml" }
+                ]
+            };
+            const stringManifest = JSON.stringify(manifest);
+            const blob = new Blob([stringManifest], { type: 'application/json' });
+            const manifestURL = URL.createObjectURL(blob);
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = manifestURL;
+            document.head.appendChild(link);
+        }
+
+        function initApp() {
+            setupDynamicManifest();
+            const saved = localStorage.getItem('eduJournalData_v1');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                appData = {
+                    tasks: parsed.tasks || [],
+                    sessions: parsed.sessions || [],
+                    events: parsed.events || [],
+                    people: parsed.people || [],
+                    attendance: parsed.attendance || defaultData.attendance
+                };
+            } else {
+                appData = JSON.parse(JSON.stringify(defaultData));
+                saveData();
+            }
+            setTodayDates();
+            renderAll();
+            lucide.createIcons();
+        }
+
+        function saveData() {
+            localStorage.setItem('eduJournalData_v1', JSON.stringify(appData));
+            updateDatalist();
+        }
+
+        function setTodayDates() {
+            const today = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.querySelector('#current-date span').textContent = today.toLocaleDateString('ar-EG', options);
+
+            const isoToday = today.toISOString().split('T')[0];
+            const nowTime = today.toTimeString().slice(0, 5);
+            document.getElementById('task-date').value = isoToday;
+            document.getElementById('session-date').value = isoToday;
+            document.getElementById('event-date').value = isoToday;
+            if (document.getElementById('att-date')) document.getElementById('att-date').value = isoToday;
+            if (document.getElementById('att-time')) document.getElementById('att-time').value = nowTime;
+        }
+
+        function switchTab(tabId, subFilter = null) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            const titles = {
+                dashboard: 'لوحة التحكم والملخص اليومي',
+                tasks: 'المهام اليومية والمتابعة',
+                sessions: 'توثيق الجلسات واللقاءات',
+                events: 'سجل الأحداث الخاصة',
+                attendance: 'سجل الحضور والانصراف (الغياب والتأخر والتحرير)',
+                directory: 'دليل الطلاب والمعلمين'
+            };
+            document.getElementById('page-title').textContent = titles[tabId];
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-l', 'from-teal-500', 'to-cyan-500', 'text-white', 'shadow-md', 'shadow-teal-200/60', 'font-semibold');
+                btn.classList.add('text-slate-700', 'hover:bg-teal-50/80', 'font-medium');
+            });
+            const activeDesktopBtn = document.getElementById(`nav-${tabId}`);
+            if (activeDesktopBtn) {
+                activeDesktopBtn.classList.add('bg-gradient-to-l', 'from-teal-500', 'to-cyan-500', 'text-white', 'shadow-md', 'shadow-teal-200/60', 'font-semibold');
+                activeDesktopBtn.classList.remove('text-slate-700', 'hover:bg-teal-50/80', 'font-medium');
+            }
+
+            document.querySelectorAll('.m-nav-btn').forEach(btn => {
+                btn.classList.remove('text-teal-600');
+                btn.classList.add('text-slate-500');
+            });
+            const activeMobileBtn = document.getElementById(`m-nav-${tabId}`);
+            if (activeMobileBtn) {
+                activeMobileBtn.classList.add('text-teal-600');
+                activeMobileBtn.classList.remove('text-slate-500');
+            }
+
+            if (tabId === 'tasks' && subFilter) {
+                filterTasks(subFilter);
+            }
+
+            lucide.createIcons();
+        }
+
+        function openModal(modalId, isEdit = false) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (!isEdit) {
+                const form = modal.querySelector('form');
+                if (form) form.reset();
+                setTodayDates();
+
+                if (modalId === 'taskModal') {
+                    document.getElementById('task-edit-id').value = '';
+                    document.getElementById('taskModalTitle').textContent = 'إضافة مهمة / متابعة جديدة';
+                    document.getElementById('taskSubmitBtn').textContent = 'حفظ المهمة';
+                } else if (modalId === 'sessionModal') {
+                    document.getElementById('session-edit-id').value = '';
+                    document.getElementById('sessionModalTitle').textContent = 'توثيق جلسة جديدة';
+                    document.getElementById('sessionSubmitBtn').textContent = 'حفظ الجلسة';
+                    document.getElementById('session-auto-task-wrapper').classList.remove('hidden');
+                } else if (modalId === 'eventModal') {
+                    document.getElementById('event-edit-id').value = '';
+                    document.getElementById('eventModalTitle').textContent = 'توثيق حدث خاص';
+                    document.getElementById('eventSubmitBtn').textContent = 'حفظ الحدث';
+                } else if (modalId === 'attendanceModal') {
+                    document.getElementById('att-edit-id').value = '';
+                    document.getElementById('attendanceModalTitle').textContent = 'تسجيل غياب / تأخر / تحرير طالب';
+                    document.getElementById('attendanceSubmitBtn').textContent = 'حفظ السجل';
+                    document.getElementById('att-auto-task-wrapper').classList.remove('hidden');
+                    toggleAttendanceFields();
+                } else if (modalId === 'personModal') {
+                    document.getElementById('person-edit-id').value = '';
+                    document.getElementById('personModalTitle').textContent = 'إضافة ملف إلى الدليل';
+                    document.getElementById('personSubmitBtn').textContent = 'حفظ الملف';
+                }
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('eduJournalData_v1', JSON.stringify(appData));
+            updateDatalist();
+        }
+
+        function setTodayDates() {
+            const today = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.querySelector('#current-date span').textContent = today.toLocaleDateString('ar-EG', options);
+
+            const isoToday = today.toISOString().split('T')[0];
+            const nowTime = today.toTimeString().slice(0, 5);
+            document.getElementById('task-date').value = isoToday;
+            document.getElementById('session-date').value = isoToday;
+            document.getElementById('event-date').value = isoToday;
+            if (document.getElementById('att-date')) document.getElementById('att-date').value = isoToday;
+            if (document.getElementById('att-time')) document.getElementById('att-time').value = nowTime;
+        }
+
+        function switchTab(tabId, subFilter = null) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            const titles = {
+                dashboard: 'لوحة التحكم والملخص اليومي',
+                tasks: 'المهام اليومية والمتابعة',
+                sessions: 'توثيق الجلسات واللقاءات',
+                events: 'سجل الأحداث الخاصة',
+                attendance: 'سجل الحضور والانصراف (الغياب والتأخر والتحرير)',
+                directory: 'دليل الطلاب والمعلمين'
+            };
+            document.getElementById('page-title').textContent = titles[tabId];
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-l', 'from-teal-500', 'to-cyan-500', 'text-white', 'shadow-md', 'shadow-teal-200/60', 'font-semibold');
+                btn.classList.add('text-slate-700', 'hover:bg-teal-50/80', 'font-medium');
+            });
+            const activeDesktopBtn = document.getElementById(`nav-${tabId}`);
+            if (activeDesktopBtn) {
+                activeDesktopBtn.classList.add('bg-gradient-to-l', 'from-teal-500', 'to-cyan-500', 'text-white', 'shadow-md', 'shadow-teal-200/60', 'font-semibold');
+                activeDesktopBtn.classList.remove('text-slate-700', 'hover:bg-teal-50/80', 'font-medium');
+            }
+
+            document.querySelectorAll('.m-nav-btn').forEach(btn => {
+                btn.classList.remove('text-teal-600');
+                btn.classList.add('text-slate-500');
+            });
+            const activeMobileBtn = document.getElementById(`m-nav-${tabId}`);
+            if (activeMobileBtn) {
+                activeMobileBtn.classList.add('text-teal-600');
+                activeMobileBtn.classList.remove('text-slate-500');
+            }
+
+            if (tabId === 'tasks' && subFilter) {
+                filterTasks(subFilter);
+            }
+
+            lucide.createIcons();
+        }
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (modalId === 'attendanceModal') {
+                setTodayDates();
+                toggleAttendanceFields();
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        function updateDatalist() {
+            const datalist = document.getElementById('people-datalist');
+            datalist.innerHTML = appData.people.map(p => `<option value="${p.name}">${p.role} - ${p.grade || ''}</option>`).join('');
+
+            const studentsDatalist = document.getElementById('students-datalist');
+            if (studentsDatalist) {
+                const students = appData.people.filter(p => p.role === 'طالب');
+                studentsDatalist.innerHTML = students.map(p => `<option value="${p.name}">${p.grade || ''}</option>`).join('');
+            }
+        }
+
+        // المهام
+        function editTask(id) {
+            const task = appData.tasks.find(t => t.id === id);
+            if (!task) return;
+            document.getElementById('task-edit-id').value = task.id;
+            document.getElementById('task-title').value = task.title;
+            document.getElementById('task-date').value = task.date;
+            document.getElementById('task-priority').value = task.priority;
+            document.getElementById('task-status').value = task.status;
+            document.getElementById('task-notes').value = task.notes || '';
+            document.getElementById('taskModalTitle').textContent = 'تعديل المهمة';
+            document.getElementById('taskSubmitBtn').textContent = 'حفظ التعديلات';
+            openModal('taskModal', true);
+        }
+
+        function addTask(e) {
+            e.preventDefault();
+            const editId = document.getElementById('task-edit-id').value;
+            const taskData = {
+                title: document.getElementById('task-title').value.trim(),
+                date: document.getElementById('task-date').value,
+                priority: document.getElementById('task-priority').value,
+                status: document.getElementById('task-status').value,
+                notes: document.getElementById('task-notes').value.trim()
+            };
+
+            if (editId) {
+                const index = appData.tasks.findIndex(t => t.id === Number(editId));
+                if (index !== -1) {
+                    appData.tasks[index] = { ...appData.tasks[index], ...taskData };
+                }
+                showToast('تم حفظ تعديلات المهمة بنجاح');
+            } else {
+                appData.tasks.unshift({ id: Date.now(), ...taskData });
+                showToast('تمت إضافة المهمة بنجاح');
+            }
+
+            saveData();
+            renderAll();
+            e.target.reset();
+            setTodayDates();
+            closeModal('taskModal');
+        }
+
+        function changeTaskStatus(id, newStatus) {
+            const task = appData.tasks.find(t => t.id === id);
+            if (task) {
+                task.status = newStatus;
+                saveData();
+                renderAll();
+                showToast(`تم تحديث حالة المهمة إلى: ${newStatus}`);
+            }
+        }
+
+        function changeTaskPriority(id, newPriority) {
+            const task = appData.tasks.find(t => t.id === id);
+            if (task) {
+                task.priority = newPriority;
+                saveData();
+                renderAll();
+                showToast(`تم تغيير درجة الأولوية إلى: ${newPriority}`);
+            }
+        }
+
+        function deleteTask(id) {
+            appData.tasks = appData.tasks.filter(t => t.id !== id);
+            saveData();
+            renderAll();
+            showToast('تم حذف المهمة');
+        }
+
+        function filterTasks(status) {
+            currentTaskFilter = status;
+            document.querySelectorAll('.task-filter-btn').forEach(btn => {
+                const text = btn.textContent.trim();
+                if ((status === 'all' && text === 'الكل') || text === status) {
+                    btn.className = 'task-filter-btn active px-4 py-2 rounded-2xl text-base font-semibold bg-teal-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'task-filter-btn px-4 py-2 rounded-2xl text-base font-medium bg-slate-100 text-slate-700 hover:bg-slate-200';
+                }
+            });
+            renderTasks();
+        }
+
+        function renderTasks() {
+            const container = document.getElementById('tasks-container');
+            if (!container) return;
+
+            let filtered = currentTaskFilter === 'all'
+                ? [...appData.tasks]
+                : appData.tasks.filter(t => t.status === currentTaskFilter);
+
+            const sortEl = document.getElementById('task-sort');
+            if (sortEl && sortEl.value === 'priority') {
+                const priorityWeight = { 'عاجلة': 3, 'عالية': 2, 'عادية': 1 };
+                filtered.sort((a, b) => (priorityWeight[b.priority] || 1) - (priorityWeight[a.priority] || 1));
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-14 bg-white rounded-3xl border-2 border-dashed border-slate-200 text-slate-500 text-lg">لا توجد مهام في هذا القسم حالياً.</div>`;
+                return;
+            }
+
+            const statusThemes = {
+                'قيد التنفيذ': {
+                    card: 'bg-sky-50/90 border-sky-200 border-r-8 border-r-sky-500',
+                    badge: 'bg-sky-500 text-white',
+                    title: 'text-sky-950'
+                },
+                'يحتاج متابعة': {
+                    card: 'bg-amber-50/90 border-amber-200 border-r-8 border-r-amber-500',
+                    badge: 'bg-amber-500 text-white',
+                    title: 'text-amber-950'
+                },
+                'تم الإنجاز': {
+                    card: 'bg-emerald-50/80 border-emerald-200 border-r-8 border-r-emerald-500 opacity-90',
+                    badge: 'bg-emerald-500 text-white',
+                    title: 'text-emerald-950 line-through'
+                }
+            };
+
+            const priorityBadges = {
+                'عاجلة': 'bg-rose-100 text-rose-800 border-rose-200',
+                'عالية': 'bg-orange-100 text-orange-800 border-orange-200',
+                'عادية': 'bg-white/80 text-slate-700 border-slate-200'
+            };
+
+            container.innerHTML = filtered.map(t => {
+                const theme = statusThemes[t.status] || statusThemes['قيد التنفيذ'];
+                const pBadge = priorityBadges[t.priority] || priorityBadges['عادية'];
+                return `
+                <div class="${theme.card} p-6 rounded-3xl shadow-sm border flex flex-col justify-between gap-4 transition-all hover:shadow-md">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold px-3 py-1 rounded-xl ${theme.badge}">${t.status}</span>
+                                <select onchange="changeTaskPriority(${t.id}, this.value)" title="تغيير درجة الأولوية" class="text-xs font-bold px-2.5 py-1 rounded-xl border cursor-pointer focus:outline-none ${pBadge}">
+                                    <option value="عاجلة" ${t.priority === 'عاجلة' ? 'selected' : ''}>🔴 أولوية عاجلة</option>
+                                    <option value="عالية" ${t.priority === 'عالية' ? 'selected' : ''}>🟠 أولوية عالية</option>
+                                    <option value="عادية" ${t.priority === 'عادية' ? 'selected' : ''}>⚪ أولوية عادية</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="editTask(${t.id})" class="text-slate-500 hover:text-sky-600 p-1.5 bg-white/70 rounded-xl" title="تعديل"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                                <button onclick="deleteTask(${t.id})" class="text-slate-400 hover:text-rose-600 p-1.5 bg-white/70 rounded-xl" title="حذف"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-lg ${theme.title} mb-2">${t.title}</h4>
+                        ${t.notes ? `<p class="text-sm text-slate-700 bg-white/80 p-3 rounded-2xl mb-3 leading-relaxed">${t.notes}</p>` : ''}
+                    </div>
+                    <div class="pt-3 border-t border-black/5 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-medium text-slate-600 flex items-center gap-1.5 bg-white/70 px-2.5 py-1 rounded-xl"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${t.date}</span>
+                        <select onchange="changeTaskStatus(${t.id}, this.value)" class="text-xs font-semibold bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-slate-700 focus:outline-none">
+                            <option value="قيد التنفيذ" ${t.status === 'قيد التنفيذ' ? 'selected' : ''}>قيد التنفيذ</option>
+                            <option value="يحتاج متابعة" ${t.status === 'يحتاج متابعة' ? 'selected' : ''}>يحتاج متابعة</option>
+                            <option value="تم الإنجاز" ${t.status === 'تم الإنجاز' ? 'selected' : ''}>تم الإنجاز</option>
+                        </select>
+                    </div>
+                </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // الجلسات
+        function editSession(id) {
+            const session = appData.sessions.find(s => s.id === id);
+            if (!session) return;
+            document.getElementById('session-edit-id').value = session.id;
+            document.getElementById('session-type').value = session.type;
+            document.getElementById('session-person').value = session.person;
+            document.getElementById('session-grade').value = session.grade || '';
+            document.getElementById('session-date').value = session.date;
+            document.getElementById('session-summary').value = session.summary;
+            document.getElementById('session-followup').value = session.followup || '';
+            document.getElementById('session-auto-task-wrapper').classList.add('hidden');
+            document.getElementById('sessionModalTitle').textContent = 'تعديل سجل الجلسة';
+            document.getElementById('sessionSubmitBtn').textContent = 'حفظ التعديلات';
+            openModal('sessionModal', true);
+        }
+
+        function addSession(e) {
+            e.preventDefault();
+            const editId = document.getElementById('session-edit-id').value;
+            const type = document.getElementById('session-type').value;
+            const person = document.getElementById('session-person').value.trim();
+            const grade = document.getElementById('session-grade').value.trim();
+            const date = document.getElementById('session-date').value;
+            const summary = document.getElementById('session-summary').value.trim();
+            const followup = document.getElementById('session-followup').value.trim();
+
+            if (editId) {
+                const index = appData.sessions.findIndex(s => s.id === Number(editId));
+                if (index !== -1) {
+                    appData.sessions[index] = { ...appData.sessions[index], type, person, grade, date, summary, followup };
+                }
+                showToast('تم حفظ تعديلات الجلسة بنجاح');
+            } else {
+                appData.sessions.unshift({
+                    id: Date.now(),
+                    type,
+                    person,
+                    grade,
+                    date,
+                    summary,
+                    followup
+                });
+
+                if (document.getElementById('session-create-task').checked && followup) {
+                    appData.tasks.unshift({
+                        id: Date.now() + 1,
+                        title: `متابعة جلسة (${person}): ${followup}`,
+                        date: date,
+                        priority: 'عالية',
+                        status: 'يحتاج متابعة',
+                        notes: `مرتبطة بجلسة مع ${type} بتاريخ ${date}`
+                    });
+                }
+                showToast('تم توثيق الجلسة بنجاح');
+            }
+
+            saveData();
+            renderAll();
+            e.target.reset();
+            setTodayDates();
+            closeModal('sessionModal');
+        }
+
+        function deleteSession(id) {
+            appData.sessions = appData.sessions.filter(s => s.id !== id);
+            saveData();
+            renderAll();
+            showToast('تم حذف سجل الجلسة');
+        }
+
+        function renderSessions() {
+            const container = document.getElementById('sessions-container');
+            if (!container) return;
+            const search = document.getElementById('session-search').value.toLowerCase();
+            const typeFilter = document.getElementById('session-type-filter').value;
+
+            const filtered = appData.sessions.filter(s => {
+                const matchesType = typeFilter === 'all' || s.type === typeFilter;
+                const matchesSearch = s.person.toLowerCase().includes(search) ||
+                    (s.grade && s.grade.toLowerCase().includes(search)) ||
+                    s.summary.toLowerCase().includes(search);
+                return matchesType && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-14 bg-white rounded-3xl border-2 border-dashed border-slate-200 text-slate-500 text-lg">لا توجد جلسات موثقة مطابقة للبحث.</div>`;
+                return;
+            }
+
+            const sessionThemes = {
+                'طالب': {
+                    card: 'bg-sky-50/90 border-sky-200 border-r-8 border-r-sky-500',
+                    badge: 'bg-sky-500 text-white',
+                    label: '🔵 جلسة مع طالب'
+                },
+                'ولي أمر': {
+                    card: 'bg-purple-50/90 border-purple-200 border-r-8 border-r-purple-500',
+                    badge: 'bg-purple-600 text-white',
+                    label: '🟣 جلسة مع ولي أمر'
+                },
+                'معلم': {
+                    card: 'bg-teal-50/90 border-teal-200 border-r-8 border-r-teal-500',
+                    badge: 'bg-teal-600 text-white',
+                    label: '🟢 جلسة مع معلم'
+                }
+            };
+
+            container.innerHTML = filtered.map(s => {
+                const theme = sessionThemes[s.type] || sessionThemes['طالب'];
+                return `
+                <div class="${theme.card} p-6 rounded-3xl shadow-sm border transition-all hover:shadow-md">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-sm font-bold px-3.5 py-1 rounded-xl ${theme.badge}">${theme.label}</span>
+                            <h4 class="font-bold text-xl text-slate-800">${s.person}</h4>
+                            ${s.grade ? `<span class="text-sm font-medium bg-white/80 text-slate-700 px-3 py-0.5 rounded-xl border border-black/5">${s.grade}</span>` : ''}
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-medium text-slate-600 bg-white/80 px-3 py-1 rounded-xl flex items-center gap-1.5"><i data-lucide="calendar" class="w-4 h-4"></i> ${s.date}</span>
+                            <button onclick="editSession(${s.id})" class="text-slate-500 hover:text-violet-600 p-1.5 bg-white/70 rounded-xl" title="تعديل"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                            <button onclick="deleteSession(${s.id})" class="text-slate-400 hover:text-rose-600 p-1.5 bg-white/70 rounded-xl" title="حذف"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                    <p class="text-base text-slate-800 bg-white/85 p-4 rounded-2xl leading-relaxed mb-3">${s.summary}</p>
+                    ${s.followup ? `
+                        <div class="bg-white/70 border border-black/5 px-4 py-2.5 rounded-2xl text-sm text-slate-800 flex items-center gap-2">
+                            <i data-lucide="arrow-left-circle" class="w-4 h-4 text-violet-600 shrink-0"></i>
+                            <span><strong>الإجراء القادم:</strong> ${s.followup}</span>
+                        </div>
+                    ` : ''}
+                </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // الأحداث الخاصة
+        function editEvent(id) {
+            const ev = appData.events.find(e => e.id === id);
+            if (!ev) return;
+            document.getElementById('event-edit-id').value = ev.id;
+            document.getElementById('event-category').value = ev.category;
+            document.getElementById('event-person').value = ev.person;
+            document.getElementById('event-role').value = ev.role;
+            document.getElementById('event-date').value = ev.date;
+            document.getElementById('event-desc').value = ev.desc;
+            document.getElementById('eventModalTitle').textContent = 'تعديل الحدث الخاص';
+            document.getElementById('eventSubmitBtn').textContent = 'حفظ التعديلات';
+            openModal('eventModal', true);
+        }
+
+        function addEvent(e) {
+            e.preventDefault();
+            const editId = document.getElementById('event-edit-id').value;
+            const eventData = {
+                category: document.getElementById('event-category').value,
+                person: document.getElementById('event-person').value.trim(),
+                role: document.getElementById('event-role').value,
+                date: document.getElementById('event-date').value,
+                desc: document.getElementById('event-desc').value.trim()
+            };
+
+            if (editId) {
+                const index = appData.events.findIndex(ev => ev.id === Number(editId));
+                if (index !== -1) {
+                    appData.events[index] = { ...appData.events[index], ...eventData };
+                }
+                showToast('تم حفظ تعديلات الحدث بنجاح');
+            } else {
+                appData.events.unshift({ id: Date.now(), ...eventData });
+                showToast('تم تسجيل الحدث الخاص بنجاح');
+            }
+
+            saveData();
+            renderAll();
+            e.target.reset();
+            setTodayDates();
+            closeModal('eventModal');
+        }
+
+        function deleteEvent(id) {
+            appData.events = appData.events.filter(ev => ev.id !== id);
+            saveData();
+            renderAll();
+            showToast('تم حذف الحدث');
+        }
+
+        function renderEvents() {
+            const container = document.getElementById('events-container');
+            if (!container) return;
+            const search = document.getElementById('event-search').value.toLowerCase();
+            const catFilter = document.getElementById('event-cat-filter').value;
+
+            const filtered = appData.events.filter(ev => {
+                const matchesCat = catFilter === 'all' || ev.category === catFilter;
+                const matchesSearch = ev.person.toLowerCase().includes(search) || ev.desc.toLowerCase().includes(search);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-14 bg-white rounded-3xl border-2 border-dashed border-slate-200 text-slate-500 text-lg">لا توجد أحداث خاصة مسجلة حالياً.</div>`;
+                return;
+            }
+
+            const eventThemes = {
+                'إيجابي / تميز': {
+                    card: 'bg-yellow-50/90 border-yellow-200 border-r-8 border-r-amber-400',
+                    badge: 'bg-amber-400 text-amber-950'
+                },
+                'سلوكي': {
+                    card: 'bg-pink-50/90 border-pink-200 border-r-8 border-r-pink-500',
+                    badge: 'bg-pink-500 text-white'
+                },
+                'أكاديمي': {
+                    card: 'bg-indigo-50/90 border-indigo-200 border-r-8 border-r-indigo-500',
+                    badge: 'bg-indigo-500 text-white'
+                },
+                'طارئ': {
+                    card: 'bg-rose-50/90 border-rose-200 border-r-8 border-r-rose-600',
+                    badge: 'bg-rose-600 text-white'
+                }
+            };
+
+            container.innerHTML = filtered.map(ev => {
+                const theme = eventThemes[ev.category] || eventThemes['إيجابي / تميز'];
+                return `
+                <div class="${theme.card} p-6 rounded-3xl shadow-sm border flex flex-col justify-between gap-3 transition-all hover:shadow-md">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-sm font-bold px-3.5 py-1 rounded-xl ${theme.badge}">${ev.category}</span>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-medium text-slate-600 bg-white/80 px-2.5 py-1 rounded-xl">${ev.date}</span>
+                                <button onclick="editEvent(${ev.id})" class="text-slate-500 hover:text-amber-600 p-1.5 bg-white/70 rounded-xl" title="تعديل"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                                <button onclick="deleteEvent(${ev.id})" class="text-slate-400 hover:text-rose-600 p-1.5 bg-white/70 rounded-xl" title="حذف"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 mb-2.5">
+                            <h4 class="font-bold text-xl text-slate-800">${ev.person}</h4>
+                            <span class="text-xs font-semibold bg-white/85 text-slate-700 px-2.5 py-0.5 rounded-xl">${ev.role}</span>
+                        </div>
+                        <p class="text-base text-slate-800 bg-white/80 p-3.5 rounded-2xl leading-relaxed">${ev.desc}</p>
+                    </div>
+                </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // الحضور والانصراف
+        function editAttendance(id) {
+            const record = appData.attendance.find(a => a.id === id);
+            if (!record) return;
+            document.getElementById('att-edit-id').value = record.id;
+            const radio = document.querySelector(`input[name="att-type"][value="${record.type}"]`);
+            if (radio) radio.checked = true;
+            toggleAttendanceFields();
+
+            document.getElementById('att-student').value = record.student;
+            document.getElementById('att-grade').value = record.grade || '';
+            document.getElementById('att-date').value = record.date;
+            document.getElementById('att-time').value = record.time || '';
+            document.getElementById('att-reason').value = record.reason;
+            document.getElementById('att-released-with').value = record.releasedWith || '';
+            document.getElementById('att-release-contact').value = record.releaseContact || '';
+            document.getElementById('att-delay-duration').value = record.delayDuration || '';
+
+            document.getElementById('att-auto-task-wrapper').classList.add('hidden');
+            document.getElementById('attendanceModalTitle').textContent = 'تعديل سجل الحضور / التحرير';
+            document.getElementById('attendanceSubmitBtn').textContent = 'حفظ التعديلات';
+            openModal('attendanceModal', true);
+        }
+
+        function toggleAttendanceFields() {
+            const selectedType = document.querySelector('input[name="att-type"]:checked').value;
+            const releaseWrapper = document.getElementById('att-release-wrapper');
+            const delayWrapper = document.getElementById('att-delay-wrapper');
+            const releasedWithInput = document.getElementById('att-released-with');
+            const timeLabel = document.getElementById('att-time-label');
+
+            if (selectedType === 'تحرير') {
+                releaseWrapper.classList.remove('hidden');
+                delayWrapper.classList.add('hidden');
+                releasedWithInput.required = true;
+                timeLabel.textContent = 'وقت التحرير / المغادرة';
+            } else if (selectedType === 'تأخر') {
+                releaseWrapper.classList.add('hidden');
+                delayWrapper.classList.remove('hidden');
+                releasedWithInput.required = false;
+                timeLabel.textContent = 'وقت الوصول';
+            } else {
+                releaseWrapper.classList.add('hidden');
+                delayWrapper.classList.add('hidden');
+                releasedWithInput.required = false;
+                timeLabel.textContent = 'وقت الرصد';
+            }
+        }
+
+        function autoFillStudentGrade(studentName) {
+            const found = appData.people.find(p => p.name.trim() === studentName.trim());
+            if (found && found.grade) {
+                document.getElementById('att-grade').value = found.grade;
+            }
+        }
+
+        function setAttReason(reasonText) {
+            const reasonEl = document.getElementById('att-reason');
+            reasonEl.value = reasonEl.value ? `${reasonEl.value} - ${reasonText}` : reasonText;
+        }
+
+        function addAttendance(e) {
+            e.preventDefault();
+            const editId = document.getElementById('att-edit-id').value;
+            const type = document.querySelector('input[name="att-type"]:checked').value;
+            const student = document.getElementById('att-student').value.trim();
+            const grade = document.getElementById('att-grade').value.trim();
+            const date = document.getElementById('att-date').value;
+            const time = document.getElementById('att-time').value;
+            const reason = document.getElementById('att-reason').value.trim();
+            const releasedWith = type === 'تحرير' ? document.getElementById('att-released-with').value.trim() : '';
+            const releaseContact = type === 'تحرير' ? document.getElementById('att-release-contact').value.trim() : '';
+            const delayDuration = type === 'تأخر' ? document.getElementById('att-delay-duration').value.trim() : '';
+
+            const recordData = {
+                type,
+                student,
+                grade,
+                date,
+                time,
+                reason,
+                releasedWith,
+                releaseContact,
+                delayDuration
+            };
+
+            if (editId) {
+                const index = appData.attendance.findIndex(a => a.id === Number(editId));
+                if (index !== -1) {
+                    appData.attendance[index] = { ...appData.attendance[index], ...recordData };
+                }
+                showToast(`تم حفظ تعديلات سجل (${student})`);
+            } else {
+                appData.attendance.unshift({ id: Date.now(), ...recordData });
+
+                if (document.getElementById('att-create-task').checked) {
+                    appData.tasks.unshift({
+                        id: Date.now() + 1,
+                        title: `متابعة ${type} الطالب (${student} - ${grade}): ${reason}`,
+                        date: date,
+                        priority: 'عالية',
+                        status: 'يحتاج متابعة',
+                        notes: type === 'تحرير' ? `تم التحرير مع: ${releasedWith}` : 'تمت الإضافة تلقائياً من سجل الحضور والانصراف.'
+                    });
+                }
+                showToast(`تم تسجيل حالة (${type}) للطالب ${student}`);
+            }
+
+            saveData();
+            renderAll();
+            e.target.reset();
+            setTodayDates();
+            toggleAttendanceFields();
+            closeModal('attendanceModal');
+        }
+
+        function deleteAttendance(id) {
+            appData.attendance = appData.attendance.filter(a => a.id !== id);
+            saveData();
+            renderAll();
+            showToast('تم حذف السجل');
+        }
+
+        function filterAttendance(type) {
+            currentAttendanceFilter = type;
+            document.querySelectorAll('.att-filter-btn').forEach(btn => {
+                const text = btn.textContent.trim();
+                if ((type === 'all' && text === 'الكل') || text.includes(type)) {
+                    btn.className = 'att-filter-btn active px-4 py-2 rounded-2xl text-base font-semibold bg-teal-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'att-filter-btn px-4 py-2 rounded-2xl text-base font-medium bg-slate-100 text-slate-700 hover:bg-slate-200';
+                }
+            });
+            renderAttendance();
+        }
+
+        function renderAttendance() {
+            const container = document.getElementById('attendance-container');
+            if (!container) return;
+            const search = document.getElementById('attendance-search').value.toLowerCase();
+
+            const filtered = appData.attendance.filter(a => {
+                const matchesType = currentAttendanceFilter === 'all' || a.type === currentAttendanceFilter;
+                const matchesSearch = a.student.toLowerCase().includes(search) ||
+                    (a.grade && a.grade.toLowerCase().includes(search)) ||
+                    a.reason.toLowerCase().includes(search) ||
+                    (a.releasedWith && a.releasedWith.toLowerCase().includes(search));
+                return matchesType && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-14 bg-white rounded-3xl border-2 border-dashed border-slate-200 text-slate-500 text-lg">لا توجد سجلات حضور أو انصراف مطابقة للبحث.</div>`;
+                return;
+            }
+
+            const attThemes = {
+                'غياب': {
+                    card: 'bg-rose-50/90 border-rose-200 border-r-8 border-r-rose-500',
+                    badge: 'bg-rose-500 text-white',
+                    title: 'text-rose-950',
+                    label: '🔴 غياب عن الدوام'
+                },
+                'تأخر': {
+                    card: 'bg-amber-50/90 border-amber-200 border-r-8 border-r-amber-500',
+                    badge: 'bg-amber-500 text-white',
+                    title: 'text-amber-950',
+                    label: '🟠 تأخر'
+                },
+                'تحرير': {
+                    card: 'bg-indigo-50/90 border-indigo-200 border-r-8 border-r-indigo-500',
+                    badge: 'bg-indigo-600 text-white',
+                    title: 'text-indigo-950',
+                    label: '🟣 تحرير خلال الدوام'
+                }
+            };
+
+            container.innerHTML = filtered.map(a => {
+                const theme = attThemes[a.type] || attThemes['غياب'];
+                return `
+                <div class="${theme.card} p-6 rounded-3xl shadow-sm border flex flex-col justify-between gap-3.5 transition-all hover:shadow-md">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-sm font-bold px-3.5 py-1 rounded-xl shadow-xs ${theme.badge}">${theme.label}</span>
+                            <div class="flex items-center gap-2 text-sm font-medium text-slate-600">
+                                <span class="bg-white/80 px-2.5 py-1 rounded-xl flex items-center gap-1"><i data-lucide="calendar" class="w-4 h-4"></i> ${a.date} ${a.time ? `• ${a.time}` : ''}</span>
+                                <button onclick="editAttendance(${a.id})" class="text-slate-500 hover:text-indigo-600 p-1.5 bg-white/70 rounded-xl" title="تعديل"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                                <button onclick="deleteAttendance(${a.id})" class="text-slate-400 hover:text-rose-600 p-1.5 bg-white/70 rounded-xl" title="حذف"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <h4 class="font-bold text-xl ${theme.title}">${a.student}</h4>
+                            ${a.grade ? `<span class="text-sm font-semibold bg-white/90 text-slate-700 border border-black/5 px-3 py-0.5 rounded-xl">${a.grade}</span>` : ''}
+                        </div>
+
+                        <div class="bg-white/80 p-3.5 rounded-2xl border border-white space-y-2">
+                            <p class="text-base text-slate-800"><strong>السبب:</strong> ${a.reason}</p>
+                            ${a.delayDuration ? `<p class="text-sm font-semibold text-amber-800 flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4"></i> ${a.delayDuration}</p>` : ''}
+                        </div>
+
+                        ${a.type === 'تحرير' && a.releasedWith ? `
+                            <div class="mt-3 bg-indigo-100/90 border border-indigo-200 p-3.5 rounded-2xl text-indigo-950">
+                                <div class="flex items-center gap-2 font-bold text-base">
+                                    <i data-lucide="user-check" class="w-5 h-5 text-indigo-600 shrink-0"></i>
+                                    <span>تم التحرير مع: ${a.releasedWith}</span>
+                                </div>
+                                ${a.releaseContact ? `<p class="text-sm text-indigo-800 mt-1 mr-7">ملاحظة / تواصل: ${a.releaseContact}</p>` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // الدليل
+        function editPerson(id) {
+            const person = appData.people.find(p => p.id === id);
+            if (!person) return;
+            document.getElementById('person-edit-id').value = person.id;
+            document.getElementById('person-name').value = person.name;
+            document.getElementById('person-role').value = person.role;
+            document.getElementById('person-grade').value = person.grade || '';
+            document.getElementById('person-phone').value = person.phone || '';
+            document.getElementById('person-notes').value = person.notes || '';
+            document.getElementById('personModalTitle').textContent = 'تعديل ملف الشخص';
+            document.getElementById('personSubmitBtn').textContent = 'حفظ التعديلات';
+            openModal('personModal', true);
+        }
+
+        function addPerson(e) {
+            e.preventDefault();
+            const editId = document.getElementById('person-edit-id').value;
+            const personData = {
+                name: document.getElementById('person-name').value.trim(),
+                role: document.getElementById('person-role').value,
+                grade: document.getElementById('person-grade').value,
+                phone: document.getElementById('person-phone').value,
+                notes: document.getElementById('person-notes').value
+            };
+
+            if (editId) {
+                const index = appData.people.findIndex(p => p.id === Number(editId));
+                if (index !== -1) {
+                    appData.people[index] = { ...appData.people[index], ...personData };
+                }
+                showToast('تم حفظ تعديلات الملف بنجاح');
+            } else {
+                appData.people.unshift({ id: Date.now(), ...personData });
+                showToast('تمت إضافة الملف إلى الدليل');
+            }
+
+            saveData();
+            renderAll();
+            e.target.reset();
+            closeModal('personModal');
+        }
+
+        function deletePerson(id) {
+            appData.people = appData.people.filter(p => p.id !== id);
+            saveData();
+            renderAll();
+            showToast('تم حذف الملف من الدليل');
+        }
+
+        function renderDirectory() {
+            const container = document.getElementById('directory-container');
+            const search = document.getElementById('directory-search').value.toLowerCase();
+
+            const filtered = appData.people.filter(p => 
+                p.name.toLowerCase().includes(search) || (p.grade && p.grade.toLowerCase().includes(search))
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-14 bg-white rounded-3xl border-2 border-dashed border-slate-200 text-slate-500 text-lg">لا توجد ملفات مطابقة في الدليل.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(p => {
+                const linkedSessions = appData.sessions.filter(s => s.person.includes(p.name)).length;
+                const linkedEvents = appData.events.filter(ev => ev.person.includes(p.name)).length;
+                const cardStyle = p.role === 'معلم' ? 'bg-teal-50/60 border-teal-200' : (p.role === 'ولي أمر' ? 'bg-purple-50/60 border-purple-200' : 'bg-sky-50/60 border-sky-200');
+                const avatarStyle = p.role === 'معلم' ? 'bg-teal-500 text-white' : (p.role === 'ولي أمر' ? 'bg-purple-500 text-white' : 'bg-sky-500 text-white');
+
+                return `
+                <div class="${cardStyle} p-6 rounded-3xl shadow-sm border flex flex-col justify-between gap-4 hover:shadow-md transition-all">
+                    <div>
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl ${avatarStyle} flex items-center justify-center font-bold text-xl shadow-xs">
+                                    ${p.name.charAt(0)}
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-slate-800">${p.name}</h4>
+                                    <span class="text-xs font-semibold text-slate-600">${p.role} ${p.grade ? `• ${p.grade}` : ''}</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button onclick="editPerson(${p.id})" class="text-slate-500 hover:text-teal-600 p-1.5 bg-white/70 rounded-xl" title="تعديل"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                                <button onclick="deletePerson(${p.id})" class="text-slate-400 hover:text-rose-600 p-1.5 bg-white/70 rounded-xl" title="حذف"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+                        ${p.phone ? `<p class="text-sm font-medium text-slate-700 mt-3.5 flex items-center gap-2 bg-white/70 px-3 py-1.5 rounded-xl w-fit"><i data-lucide="phone" class="w-4 h-4 text-teal-600"></i> <span dir="ltr">${p.phone}</span></p>` : ''}
+                        ${p.notes ? `<p class="text-sm text-slate-700 mt-3 bg-white/80 p-3 rounded-2xl leading-relaxed">${p.notes}</p>` : ''}
+                    </div>
+                    <div class="pt-3.5 border-t border-black/5 flex items-center justify-between text-sm">
+                        <span class="text-violet-800 font-semibold bg-violet-100/80 px-3 py-1 rounded-xl">${linkedSessions} جلسات</span>
+                        <span class="text-amber-800 font-semibold bg-amber-100/80 px-3 py-1 rounded-xl">${linkedEvents} أحداث خاصة</span>
+                    </div>
+                </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // لوحة التحكم
+        function renderDashboard() {
+            const pendingCount = appData.tasks.filter(t => t.status === 'قيد التنفيذ').length;
+            const followupCount = appData.tasks.filter(t => t.status === 'يحتاج متابعة').length;
+            const isoToday = new Date().toISOString().split('T')[0];
+            const todayAtt = appData.attendance.filter(a => a.date === isoToday);
+            const absToday = todayAtt.filter(a => a.type === 'غياب').length;
+            const lateToday = todayAtt.filter(a => a.type === 'تأخر').length;
+            const relToday = todayAtt.filter(a => a.type === 'تحرير').length;
+
+            document.getElementById('stat-pending-tasks').textContent = pendingCount;
+            document.getElementById('stat-followup-tasks').textContent = followupCount;
+            document.getElementById('stat-attendance-today').textContent = todayAtt.length;
+            document.getElementById('stat-attendance-breakdown').textContent = `${absToday} غياب • ${lateToday} تأخر • ${relToday} تحرير`;
+            document.getElementById('stat-sessions').textContent = appData.sessions.length;
+            document.getElementById('stat-events').textContent = appData.events.length;
+            document.getElementById('badge-tasks').textContent = pendingCount + followupCount;
+            document.getElementById('badge-attendance').textContent = todayAtt.length;
+
+            const activeTasks = appData.tasks.filter(t => t.status !== 'تم الإنجاز').slice(0, 4);
+            const dashTasksEl = document.getElementById('dashboard-tasks-list');
+            if (activeTasks.length === 0) {
+                dashTasksEl.innerHTML = `<p class="text-base text-slate-500 text-center py-8 bg-emerald-50/50 rounded-2xl">رائع! لا توجد مهام معلقة حالياً 🎉</p>`;
+            } else {
+                dashTasksEl.innerHTML = activeTasks.map(t => {
+                    const isFollowup = t.status === 'يحتاج متابعة';
+                    const rowBg = isFollowup ? 'bg-amber-50/90 border-amber-200 border-r-4 border-r-amber-500' : 'bg-sky-50/90 border-sky-200 border-r-4 border-r-sky-500';
+                    const badgeStyle = isFollowup ? 'bg-amber-500 text-white' : 'bg-sky-500 text-white';
+                    return `
+                    <div class="flex items-center justify-between p-4 rounded-2xl border ${rowBg}">
+                        <div class="flex items-center gap-3.5 overflow-hidden">
+                            <button onclick="changeTaskStatus(${t.id}, 'تم الإنجاز')" class="w-6 h-6 rounded-lg bg-white border-2 border-slate-300 hover:border-emerald-500 flex items-center justify-center shrink-0 transition-colors" title="تحديد كمنجز"></button>
+                            <div class="truncate">
+                                <p class="text-base font-bold text-slate-800 truncate">${t.title}</p>
+                                <span class="text-xs font-medium text-slate-500">${t.date}</span>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-xl shrink-0 ${badgeStyle}">${t.status}</span>
+                    </div>`;
+                }).join('');
+            }
+
+            const dashAttEl = document.getElementById('dashboard-attendance-list');
+            const recentAtt = appData.attendance.slice(0, 4);
+            if (recentAtt.length === 0) {
+                dashAttEl.innerHTML = `<p class="text-base text-slate-500 text-center py-8 bg-slate-50 rounded-2xl">لا توجد حالات غياب أو تحرير مسجلة.</p>`;
+            } else {
+                dashAttEl.innerHTML = recentAtt.map(a => {
+                    const style = a.type === 'تحرير' ? 'bg-indigo-50/90 border-indigo-200 border-r-4 border-r-indigo-500' : (a.type === 'تأخر' ? 'bg-amber-50/90 border-amber-200 border-r-4 border-r-amber-500' : 'bg-rose-50/90 border-rose-200 border-r-4 border-r-rose-500');
+                    const badge = a.type === 'تحرير' ? 'bg-indigo-600 text-white' : (a.type === 'تأخر' ? 'bg-amber-500 text-white' : 'bg-rose-500 text-white');
+                    return `
+                    <div class="p-3.5 rounded-2xl border ${style}">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg ${badge}">${a.type}</span>
+                            <span class="text-xs font-medium text-slate-500">${a.date} ${a.time ? `• ${a.time}` : ''}</span>
+                        </div>
+                        <h5 class="text-base font-bold text-slate-800">${a.student} <span class="text-xs font-normal text-slate-600">(${a.grade})</span></h5>
+                        <p class="text-sm text-slate-700 line-clamp-1 mt-0.5">${a.type === 'تحرير' && a.releasedWith ? `مع: ${a.releasedWith} — ` : ''}${a.reason}</p>
+                    </div>`;
+                }).join('');
+            }
+
+            const recentLogs = [
+                ...appData.sessions.map(s => ({
+                    kind: `جلسة (${s.type})`,
+                    title: s.person,
+                    desc: s.summary,
+                    date: s.date,
+                    style: s.type === 'ولي أمر' ? 'bg-purple-50/90 border-purple-200 border-r-4 border-r-purple-500' : (s.type === 'معلم' ? 'bg-teal-50/90 border-teal-200 border-r-4 border-r-teal-500' : 'bg-sky-50/90 border-sky-200 border-r-4 border-r-sky-500'),
+                    badge: s.type === 'ولي أمر' ? 'bg-purple-600 text-white' : (s.type === 'معلم' ? 'bg-teal-600 text-white' : 'bg-sky-600 text-white')
+                })),
+                ...appData.events.map(e => ({
+                    kind: e.category,
+                    title: e.person,
+                    desc: e.desc,
+                    date: e.date,
+                    style: e.category === 'إيجابي / تميز' ? 'bg-yellow-50/90 border-yellow-200 border-r-4 border-r-amber-400' : (e.category === 'سلوكي' ? 'bg-pink-50/90 border-pink-200 border-r-4 border-r-pink-500' : 'bg-indigo-50/90 border-indigo-200 border-r-4 border-r-indigo-500'),
+                    badge: e.category === 'إيجابي / تميز' ? 'bg-amber-400 text-amber-950' : (e.category === 'سلوكي' ? 'bg-pink-500 text-white' : 'bg-indigo-500 text-white')
+                }))
+            ].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 4);
+
+            const dashLogsEl = document.getElementById('dashboard-recent-logs');
+            if (recentLogs.length === 0) {
+                dashLogsEl.innerHTML = `<p class="text-base text-slate-500 text-center py-8">لم يتم توثيق أي جلسات أو أحداث بعد.</p>`;
+            } else {
+                dashLogsEl.innerHTML = recentLogs.map(log => `
+                    <div class="p-4 rounded-2xl border ${log.style}">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg ${log.badge}">${log.kind}</span>
+                            <span class="text-xs font-medium text-slate-500">${log.date}</span>
+                        </div>
+                        <h5 class="text-base font-bold text-slate-800">${log.title}</h5>
+                        <p class="text-sm text-slate-700 line-clamp-1 mt-1">${log.desc}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function renderAll() {
+            updateDatalist();
+            renderDashboard();
+            renderTasks();
+            renderSessions();
+            renderEvents();
+            renderAttendance();
+            renderDirectory();
+        }
+
+        function exportDataCSV() {
+            let csvContent = "\uFEFF";
+            csvContent += "القسم,التاريخ,الطرف / العنوان,التصنيف / الحالة,التفاصيل / الملخص,ملاحظات / متابعة / مع من تحرر\n";
+
+            appData.tasks.forEach(t => {
+                csvContent += `"مهمة","${t.date}","${t.title.replace(/"/g, '""')}","${t.status} (${t.priority})","${(t.notes || '').replace(/"/g, '""')}",""\n`;
+            });
+            appData.sessions.forEach(s => {
+                csvContent += `"جلسة","${s.date}","${s.person.replace(/"/g, '""')} (${s.grade || ''})","${s.type}","${s.summary.replace(/"/g, '""')}","${(s.followup || '').replace(/"/g, '""')}"\n`;
+            });
+            appData.events.forEach(e => {
+                csvContent += `"حدث خاص","${e.date}","${e.person.replace(/"/g, '""')} (${e.role})","${e.category}","${e.desc.replace(/"/g, '""')}",""\n`;
+            });
+            appData.attendance.forEach(a => {
+                const extra = a.type === 'تحرير' ? `تحرر مع: ${a.releasedWith} ${a.releaseContact ? `(${a.releaseContact})` : ''}` : (a.delayDuration || '');
+                csvContent += `"حضور وانصراف","${a.date} ${a.time || ''}","${a.student.replace(/"/g, '""')} (${a.grade || ''})","${a.type}","${a.reason.replace(/"/g, '""')}","${extra.replace(/"/g, '""')}"\n`;
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", `يومياتي_التربوية_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('تم تصدير التقرير بنجاح');
+        }
+
+        function resetToSampleData() {
+            appData = JSON.parse(JSON.stringify(defaultData));
+            saveData();
+            renderAll();
+            closeModal('settingsModal');
+            showToast('تمت استعادة البيانات التجريبية');
+        }
+
+        function clearAllData() {
+            appData = { tasks: [], sessions: [], events: [], people: [], attendance: [] };
+            saveData();
+            renderAll();
+            closeModal('settingsModal');
+            showToast('تم مسح جميع البيانات');
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
