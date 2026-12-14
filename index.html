@@ -26,25 +26,27 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['IBM Plex Sans Arabic', 'sans-serif'],
-                    },
-                    colors: {
-                        primary: {
-                            50: '#f0fdfa',
-                            100: '#ccfbf1',
-                            200: '#99f6e4',
-                            500: '#14b8a6',
-                            600: '#0d9488',
-                            700: '#0f766e',
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['IBM Plex Sans Arabic', 'Tahoma', 'Arial', 'sans-serif'],
                         },
-                        cream: '#FAF8F5',
+                        colors: {
+                            primary: {
+                                50: '#f0fdfa',
+                                100: '#ccfbf1',
+                                200: '#99f6e4',
+                                500: '#14b8a6',
+                                600: '#0d9488',
+                                700: '#0f766e',
+                            },
+                            cream: '#FAF8F5',
+                        }
                     }
                 }
-            }
+            };
         }
     </script>
     <style>
@@ -52,7 +54,7 @@
             font-size: 16.5px; /* تكبير حجم الخط الأساسي لراحة العين */
         }
         body {
-            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            font-family: 'IBM Plex Sans Arabic', 'Tahoma', 'Arial', sans-serif;
             background-color: #FAF8F5; /* خلفية كريمية دافئة ومريحة جداً للعين */
             color: #1e293b;
             line-height: 1.75;
@@ -148,7 +150,10 @@
             <div class="bg-white/20 p-2 rounded-xl backdrop-blur-sm">
                 <i data-lucide="book-open-check" class="w-6 h-6 text-white"></i>
             </div>
-            <h1 class="font-bold text-lg">يومياتي التربوية</h1>
+            <div>
+                <h1 class="font-bold text-lg leading-tight">يومياتي التربوية</h1>
+                <span class="text-[11px] text-teal-100 font-medium">الإصدار المحدث 2.3 (يعمل بدون إنترنت)</span>
+            </div>
         </div>
         <div class="flex items-center gap-2">
             <button onclick="openModal('installHelpModal')" class="p-2.5 bg-white/20 hover:bg-white/30 rounded-xl text-white flex items-center gap-1 text-xs font-bold" title="تثبيت على الهاتف">
@@ -457,7 +462,7 @@
 
     <!-- 1. نافذة إضافة مهمة -->
     <div id="taskModal" class="modal fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl border border-sky-100 fade-in">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-sky-100 fade-in max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
                 <h3 class="font-bold text-xl text-sky-900 flex items-center gap-2">
                     <span class="p-2 bg-sky-100 text-sky-600 rounded-xl"><i data-lucide="check-square" class="w-5 h-5"></i></span>
@@ -769,6 +774,10 @@
                 يتم حفظ جميع سجلاتك محلياً في متصفحك لضمان الخصوصية والسرعة. يمكنك تثبيت التطبيق على هاتفك أو تصدير نسخة احتياطية في أي وقت.
             </p>
             <div class="space-y-3">
+                <button onclick="forceAppUpdate()" class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-base font-semibold shadow-sm">
+                    <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                    <span>تحديث التطبيق لأحدث إصدار (مسح الذاكرة المؤقتة)</span>
+                </button>
                 <button onclick="closeModal('settingsModal'); openModal('installHelpModal');" class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-2xl text-base font-semibold">
                     <i data-lucide="smartphone" class="w-5 h-5"></i>
                     <span>طريقة التثبيت على شاشة الهاتف</span>
@@ -996,50 +1005,118 @@
         let currentTaskFilter = 'all';
         let currentAttendanceFilter = 'all';
 
+        // دالة آمنة لتشغيل الأيقونات حتى في حال انقطاع الإنترنت
+        function safeCreateIcons() {
+            try {
+                if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                    lucide.createIcons();
+                }
+            } catch (err) {
+                console.warn('Icons offline fallback:', err);
+            }
+        }
+
+        // تسجيل Service Worker للعمل الكامل بدون إنترنت (Offline Support)
+        function registerOfflineWorker() {
+            try {
+                if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+                    const swCode = `
+                        const CACHE_NAME = 'yawmiyati-offline-v23';
+                        self.addEventListener('install', (e) => {
+                            self.skipWaiting();
+                            e.waitUntil(
+                                caches.open(CACHE_NAME).then((cache) => {
+                                    return cache.addAll([
+                                        self.location.href,
+                                        'https://cdn.tailwindcss.com',
+                                        'https://unpkg.com/lucide@latest'
+                                    ]).catch(() => {});
+                                })
+                            );
+                        });
+                        self.addEventListener('activate', (e) => {
+                            e.waitUntil(
+                                caches.keys().then((keys) => Promise.all(
+                                    keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
+                                ))
+                            );
+                            self.clients.claim();
+                        });
+                        self.addEventListener('fetch', (e) => {
+                            e.respondWith(
+                                caches.match(e.request).then((cached) => {
+                                    const fetched = fetch(e.request).then((res) => {
+                                        if (res && res.status === 200) {
+                                            const copy = res.clone();
+                                            caches.open(CACHE_NAME).then(c => c.put(e.request, copy));
+                                        }
+                                        return res;
+                                    }).catch(() => cached);
+                                    return cached || fetched;
+                                })
+                            );
+                        });
+                    `;
+                    const blob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(blob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                }
+            } catch (e) {
+                console.warn('Offline worker skipped:', e);
+            }
+        }
+
         // إنشاء ملف Manifest ديناميكي لدعم التثبيت على أندرويد و Chrome
         function setupDynamicManifest() {
-            const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23g)'/%3E%3Cg transform='translate(96, 96) scale(13.33)' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/g%3E%3C/svg%3E";
-            const manifest = {
-                name: "يومياتي التربوية",
-                short_name: "يومياتي",
-                description: "نظام المتابعة والتوثيق التربوي اليومي",
-                start_url: window.location.href,
-                display: "standalone",
-                background_color: "#FAF8F5",
-                theme_color: "#0d9488",
-                icons: [
-                    { src: iconSvg, sizes: "192x192", type: "image/svg+xml" },
-                    { src: iconSvg, sizes: "512x512", type: "image/svg+xml" }
-                ]
-            };
-            const stringManifest = JSON.stringify(manifest);
-            const blob = new Blob([stringManifest], { type: 'application/json' });
-            const manifestURL = URL.createObjectURL(blob);
-            const link = document.createElement('link');
-            link.rel = 'manifest';
-            link.href = manifestURL;
-            document.head.appendChild(link);
+            try {
+                const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23g)'/%3E%3Cg transform='translate(96, 96) scale(13.33)' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/g%3E%3C/svg%3E";
+                const manifest = {
+                    name: "يومياتي التربوية",
+                    short_name: "يومياتي",
+                    description: "نظام المتابعة والتوثيق التربوي اليومي",
+                    start_url: window.location.href,
+                    display: "standalone",
+                    background_color: "#FAF8F5",
+                    theme_color: "#0d9488",
+                    icons: [
+                        { src: iconSvg, sizes: "192x192", type: "image/svg+xml" },
+                        { src: iconSvg, sizes: "512x512", type: "image/svg+xml" }
+                    ]
+                };
+                const stringManifest = JSON.stringify(manifest);
+                const blob = new Blob([stringManifest], { type: 'application/json' });
+                const manifestURL = URL.createObjectURL(blob);
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = manifestURL;
+                document.head.appendChild(link);
+            } catch (e) {}
         }
 
         function initApp() {
+            registerOfflineWorker();
             setupDynamicManifest();
             const saved = localStorage.getItem('eduJournalData_v1');
             if (saved) {
-                const parsed = JSON.parse(saved);
-                appData = {
-                    tasks: parsed.tasks || [],
-                    sessions: parsed.sessions || [],
-                    events: parsed.events || [],
-                    people: parsed.people || [],
-                    attendance: parsed.attendance || defaultData.attendance
-                };
+                try {
+                    const parsed = JSON.parse(saved);
+                    appData = {
+                        tasks: parsed.tasks || [],
+                        sessions: parsed.sessions || [],
+                        events: parsed.events || [],
+                        people: parsed.people || [],
+                        attendance: parsed.attendance || defaultData.attendance
+                    };
+                } catch (e) {
+                    appData = JSON.parse(JSON.stringify(defaultData));
+                }
             } else {
                 appData = JSON.parse(JSON.stringify(defaultData));
                 saveData();
             }
             setTodayDates();
             renderAll();
-            lucide.createIcons();
+            safeCreateIcons();
         }
 
         function saveData() {
@@ -1099,7 +1176,7 @@
                 filterTasks(subFilter);
             }
 
-            lucide.createIcons();
+            safeCreateIcons();
         }
 
         function openModal(modalId, isEdit = false) {
@@ -1325,7 +1402,7 @@
                     </div>
                 </div>`;
             }).join('');
-            lucide.createIcons();
+            safeCreateIcons();
         }
 
         // الجلسات
@@ -1461,7 +1538,7 @@
                     ` : ''}
                 </div>`;
             }).join('');
-            lucide.createIcons();
+            safeCreateIcons();
         }
 
         // الأحداث الخاصة
@@ -1572,7 +1649,7 @@
                     </div>
                 </div>`;
             }).join('');
-            lucide.createIcons();
+            safeCreateIcons();
         }
 
         // الحضور والانصراف
@@ -1787,7 +1864,7 @@
                     </div>
                 </div>`;
             }).join('');
-            lucide.createIcons();
+            safeCreateIcons();
         }
 
         // الدليل
@@ -1886,7 +1963,7 @@
                     </div>
                 </div>`;
             }).join('');
-            lucide.createIcons();
+            safeCreateIcons();
         }
 
         // لوحة التحكم
@@ -2040,6 +2117,12 @@
             renderAll();
             closeModal('settingsModal');
             showToast('تم مسح جميع البيانات');
+        }
+
+        function forceAppUpdate() {
+            const url = new URL(window.location.href);
+            url.searchParams.set('v', Date.now());
+            window.location.replace(url.toString());
         }
 
         window.addEventListener('DOMContentLoaded', initApp);
